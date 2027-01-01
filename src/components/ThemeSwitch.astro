@@ -1,0 +1,70 @@
+---
+import { getSite } from '../lib/site';
+import SunIcon from '../assets/svg/icon-sun.svg';
+import MoonIcon from '../assets/svg/icon-moon.svg';
+
+const { theme } = await getSite();
+const [day, night] = theme.options;
+---
+<fieldset class="switch text-switch">
+  <legend class="visually-hidden">{theme.legend}</legend>
+  <label><input class="visually-hidden" type="radio" name="theme" value="light" autocomplete="off" /><SunIcon />{day}</label>
+  <label><input class="visually-hidden" type="radio" name="theme" value="dark" autocomplete="off" /><MoonIcon />{night}</label>
+</fieldset>
+
+<style>
+  .switch {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-4);
+    min-width: 0; margin: 0; padding: var(--spacing-4); border: 0; border-radius: 28px;
+    background: var(--color-background-surface);
+  }
+  label {
+    position: relative; display: flex; align-items: center; justify-content: center; gap: var(--spacing-8);
+    min-height: 48px; padding: 0 21px 0 17px; /* 20 və 16 + çərçivənin payı: seçim dəyişəndə yazı yerindən oynamır */
+    border-radius: var(--radius-full); cursor: pointer; white-space: nowrap;
+  }
+  label :global(svg) { flex: none; }
+  /* Seçilən tərəf həm rəng, həm çərçivə ilə göstərilir. inset: çərçivə ölçünü dəyişmir */
+  label:has(:checked) { background: var(--color-switch-selected); color: var(--color-switch-on-selected); }
+  label:has(:checked)::after {
+    content: ""; position: absolute; inset: 0; border: 2px solid var(--color-switch-on-selected);
+    border-radius: inherit; pointer-events: none;
+  }
+  .switch:has(:focus-visible) { outline: 3px solid var(--color-border-focus); outline-offset: 0; }
+  @media (scripting: none) { .switch { display: none; } }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const radios = document.querySelectorAll<HTMLInputElement>('input[name="theme"]');
+  const device = matchMedia('(prefers-color-scheme: dark)');
+
+  const read = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+
+  let timer = 0;
+
+  function apply(theme: string) {
+    if (theme !== root.dataset.theme) {
+      const duration = parseFloat(getComputedStyle(root).getPropertyValue('--duration-theme')) * 1000;
+      root.classList.add('theme-changing');
+      clearTimeout(timer);
+      timer = window.setTimeout(() => root.classList.remove('theme-changing'), duration + 100);
+      root.dataset.theme = theme;
+    }
+    radios.forEach((radio) => { radio.checked = radio.value === theme; });
+  }
+  function choose(theme: string) {
+    try { localStorage.setItem('theme', theme); } catch { /* seçim yalnız bu səhifədə qalır */ }
+    apply(theme);
+  }
+  const refresh = () => apply(read() ?? (device.matches ? 'dark' : 'light'));
+
+  radios.forEach((radio) => radio.addEventListener('change', () => choose(radio.value)));
+  document.querySelectorAll('[data-theme-toggle]').forEach((element) =>
+    element.addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark')));
+  device.addEventListener('change', refresh);
+  // Geri qayıdanda brauzer açarın köhnə vəziyyətini bərpa edir, ona görə hər açılışda yenidən uyğunlaşdırılır
+  // Safari bunu pageshow-dan sonra edir, ona görə növbəti kadrda təkrarlanır
+  window.addEventListener('pageshow', () => { refresh(); requestAnimationFrame(() => setTimeout(refresh)); });
+  apply(root.dataset.theme ?? 'light');
+</script>

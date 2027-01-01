@@ -1,0 +1,79 @@
+---
+/** Səhifənin yuxarısındakı səma bölməsi: mənzərə, menyunun yeri, mətn (slot) və Day / Night açarı.
+    view: home (ana səhifə, dəniz hərəkətlidir), title (yalnız başlıq olan səhifələr),
+    project (case study: telefonda başlıq kiçikdir), lost (404). */
+import Menu from './Menu.astro';
+import MotionButton from './MotionButton.astro';
+import Seascape from './Seascape.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+
+interface Props { view?: 'home' | 'title' | 'project' | 'lost' }
+const { view = 'home' } = Astro.props;
+---
+<section class:list={['sky', 'sky-colours', view]} {...(view === 'home' && { 'data-moving': '' })}>
+  <Seascape />
+  <Menu placeholder />
+  <slot />
+  <div class="controls">
+    <ThemeSwitch />
+    <div class="side">{view === 'home' && <MotionButton />}</div>
+  </div>
+</section>
+
+<script>
+  import { mountSea } from '../lib/sea';
+  const key = 'sea-paused';
+  // Əvvəl mətn və şriftlər, sonra mənzərə
+  document.fonts.ready.then(() => {
+    for (const section of document.querySelectorAll<HTMLElement>('.sky')) {
+      const sea = mountSea(section), button = section.querySelector<HTMLButtonElement>('.motion');
+      if (!sea || !button) continue;
+      let paused = false;
+      const apply = (value: boolean) => {
+        paused = value; sea.pause(value);
+        button.setAttribute('aria-label', (value ? button.dataset.play : button.dataset.pause) ?? '');
+        button.toggleAttribute('data-paused', value);
+        try { sessionStorage.setItem(key, value ? '1' : ''); } catch { /* seçim yalnız bu səhifədə qalır */ }
+      };
+      try { if (sessionStorage.getItem(key)) apply(true); } catch { /* yaddaş bağlıdır */ }
+      button.addEventListener('click', () => apply(!paused));
+    }
+  });
+</script>
+
+<style>
+  .sky {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--gap);
+    min-height: var(--height); margin: var(--page-margin) var(--page-margin) 0; padding: var(--spacing-8) 0 var(--sea);
+    overflow: hidden; border-radius: var(--radius-large);
+  }
+  /* Açar ortadadır. Yer çatmayanda sola sürüşür ki, dayandırma düyməsi sığsın */
+  .controls {
+    position: absolute; inset-inline: var(--spacing-8); bottom: var(--spacing-20);
+    display: flex; align-items: center; justify-content: center; gap: var(--spacing-8); pointer-events: none;
+  }
+  .controls > :global(*) { pointer-events: auto; }
+  .controls::before { content: ""; flex: 1 1 0; }
+  .side { flex: 1 1 0; display: flex; justify-content: flex-end; pointer-events: none; }
+  .side > :global(*) { flex: none; pointer-events: auto; }
+
+  /* --sea: mətnin altında dənizə qalan yer. --horizon: üfüqün aşağıdan hündürlüyü.
+     --sun-radius, --sun-visible: günəşin ölçüsü və üfüqdən yuxarı görünən hissəsi */
+  .home { --gap: 28px; --height: 583px; --sea: 196px; --horizon: 146px; --sun-radius: 56px; --sun-visible: 43px; }
+  .title { --gap: 28px; --height: 408px; --sea: 249px; --horizon: 146px; --sun-radius: 56px; --sun-visible: 52px; }
+  .project { --gap: 28px; --height: 373px; --sea: 225px; --horizon: 146px; --sun-radius: 56px; --sun-visible: 52px; }
+  .lost { --gap: 28px; --height: 640px; --sea: 240px; --horizon: 160px; --sun-radius: 56px; --sun-visible: 56px; }
+
+  @media (min-width: 768px) {
+    .sky { padding-top: var(--spacing-20); border-radius: var(--radius-xlarge); }
+    .controls { inset-inline: var(--spacing-24); bottom: 28px; }
+    .home { --gap: 52px; --height: 638px; --sea: 244px; --horizon: 134px; --sun-radius: 98px; --sun-visible: 92px; }
+    .title, .project { --gap: 24px; --height: 365px; --sea: 171px; --horizon: 120px; --sun-radius: 98px; --sun-visible: 32px; }
+    .lost { --gap: 52px; --height: 782px; --sea: 338px; --horizon: 200px; --sun-radius: 98px; --sun-visible: 98px; }
+  }
+  @media (min-width: 1200px) {
+    .home { --height: 677px; }
+    .title, .project { --height: 404px; --horizon: 114px; --sun-visible: 26px; }
+    .lost { --height: 860px; }
+  }
+</style>

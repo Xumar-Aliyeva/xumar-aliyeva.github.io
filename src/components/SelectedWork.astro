@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+import { getSite } from '../lib/site';
+
+const { home } = await getSite();
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="work" id="work" aria-labelledby="work-title">
+  <h2 id="work-title" class="text-heading">{home.projectsHeading}</h2>
+  <ul role="list">
+    {projects.map((project, index) => (
+      <li><ProjectCard id={project.id} project={project.data} linkText={home.cardLink} featured={index === 0} /></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .work { display: grid; gap: var(--spacing-24); padding: var(--spacing-32) var(--spacing-20) 28px; }
+  ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-24); margin: 0; padding: 0; list-style: none; }
+  li { display: grid; }
+  @media (max-width: 767.98px) {
+    h2 { font-size: min(var(--text-heading), 56px); } /* D-11 */
+  }
+  @media (min-width: 768px) {
+    .work { gap: 33px; padding: var(--spacing-48) max(var(--spacing-40), (100% - 1200px) / 2) 90px; /* məzmun 1200 px-dən enli olmur */ }
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    li:first-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1200px) {
+    ul { gap: var(--spacing-32); }
+  }
+</style>

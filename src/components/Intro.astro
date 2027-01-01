@@ -1,0 +1,36 @@
+---
+/** Səmadakı mətn: başlıq, istəyə görə izah və düymə. long: telefonda uzun ad üçün kiçik başlıq. */
+import Button from './Button.astro';
+import { sitePath } from '../lib/url';
+
+interface Props { title: string; long?: boolean; text?: string; button?: { label: string; url: string } }
+const { title, long = false, text, button } = Astro.props;
+---
+<div class="intro">
+  <h1 class:list={['text-display', { long }]}>{title}</h1>
+  {text && <p class="text-body-large">{text}</p>}
+  {button && <Button href={sitePath(button.url)}>{button.label}</Button>}
+</div>
+
+<style>
+  .intro {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-16);
+    width: 100%; padding-inline: var(--spacing-16); text-align: center;
+  }
+  h1 { max-width: 100%; }
+  p { max-width: 19.875rem; }
+  @media (max-width: 767.98px) {
+    /* Hədd: 200% mətndə söz ortadan qırılmasın (D-11) */
+    h1 { font-size: min(var(--text-display), 78px); }
+    .long { font-size: min(56px, (100vw - 48px) / 5.9); line-height: 1; }
+  }
+  @media (min-width: 768px) {
+    .intro { gap: 22px; padding-inline: var(--spacing-20); }
+    h1 { max-width: min(100%, 37.5rem); }
+    p { max-width: 38.75rem; }
+  }
+  @media (min-width: 1200px) {
+    h1 { max-width: min(100%, 55rem); }
+    p { max-width: 43.75rem; }
+  }
+</style>

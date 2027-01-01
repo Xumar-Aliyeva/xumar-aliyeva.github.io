@@ -1,0 +1,27 @@
+---
+/** Haqqımda: ana səhifənin bölməsi. Ad və rol girişdə yazıldığı üçün burada təkrarlanmır. */
+import { getSite } from '../lib/site';
+
+const { about } = await getSite();
+---
+<section class="about" id="about" aria-labelledby="about-title">
+  <h2 id="about-title" class="text-heading">{about.title}</h2>
+  <div class="text text-body-large">
+    {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+</section>
+
+<style>
+  .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-24); padding: var(--spacing-32) var(--spacing-20) 56px; }
+  .text { display: grid; gap: var(--spacing-20); }
+  @media (max-width: 767.98px) {
+    h2 { font-size: min(var(--text-heading), 56px); } /* D-11 */
+  }
+  @media (min-width: 768px) {
+    .about { scroll-margin-top: var(--spacing-48); gap: var(--spacing-32); padding: 0 max(var(--spacing-40), (100% - 1200px) / 2) 90px; }
+    .text { gap: 28px; }
+  }
+  @media (min-width: 1200px) {
+    .about { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-80); padding-bottom: 112px; }
+  }
+</style>

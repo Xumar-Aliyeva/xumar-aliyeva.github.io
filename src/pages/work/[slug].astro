@@ -1,0 +1,81 @@
+---
+/** Case study səhifəsi: src/content/projects/ içindəki hər fayldan biri yaranır. */
+import { getCollection } from 'astro:content';
+import '../../styles/fonts-inter.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Figure from '../../components/case-study/Figure.astro';
+import Intro from '../../components/Intro.astro';
+import Sky from '../../components/Sky.astro';
+import Text from '../../components/case-study/Text.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project: project.data } }));
+}
+const { project } = Astro.props;
+const { interfaceWords } = project;
+---
+<BaseLayout title={project.seo.title} description={project.seo.description}>
+  <Sky view="project"><Intro title={project.title} long /></Sky>
+  <article style={`--case-color:${project.cardColor}`}>
+    <div class="opening">
+      <div class="about">
+        <p class="text-label">{project.byline}</p>
+        <p class="text-body-large"><Text text={project.intro} interfaceWords={interfaceWords} /></p>
+      </div>
+      {project.coreScreens && <div class="core"><Figure figure={project.coreScreens} interfaceWords={interfaceWords} eager /></div>}
+      {project.note && <p class="note text-meta">{project.note}</p>}
+      <ul role="list" class="facts text-body">
+        {project.facts.map((fact) => {
+          const split = fact.indexOf(':') + 1;
+          return <li><strong>{fact.slice(0, split)}</strong>{fact.slice(split)}</li>;
+        })}
+      </ul>
+    </div>
+    {project.sections.map((section) => (
+      <section>
+        <div class="words text-body">
+          <h2 class="text-section-title">{section.heading}</h2>
+          {section.paragraphs.map((text) => <p><Text text={text} interfaceWords={interfaceWords} /></p>)}
+          {section.list && <ul>{section.list.map((text) => <li><Text text={text} interfaceWords={interfaceWords} /></li>)}</ul>}
+          {section.after?.map((text) => <p><Text text={text} interfaceWords={interfaceWords} /></p>)}
+        </div>
+        {section.figures.map((figure) => <Figure figure={figure} interfaceWords={interfaceWords} />)}
+      </section>
+    ))}
+  </article>
+</BaseLayout>
+
+<style>
+  article { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-64); padding: var(--spacing-48) var(--spacing-20) var(--spacing-64); overflow-wrap: break-word; }
+  .opening { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-16); margin-bottom: calc(var(--spacing-48) - var(--spacing-64)); }
+  .about { display: grid; gap: var(--spacing-16); }
+  .facts { display: grid; align-content: start; gap: var(--spacing-20); margin: var(--spacing-16) 0 0; padding: 0; list-style: none; }
+  strong { font-weight: 600; }
+
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-32); }
+  .words { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-16); }
+  .words, .note { max-width: 47.5rem; }
+  .words ul { margin: 0; padding-left: 1.5em; }
+
+  @media (max-width: 767.98px) {
+    h2 { font-size: min(var(--text-section-title), 48px, (100vw - 40px) / 6.2); } /* 200% mətndə hədd: söz ortadan qırılmasın */
+  }
+  @media (min-width: 768px) {
+    article { gap: var(--spacing-80); padding: var(--spacing-64) max(var(--spacing-40), (100% - 1200px) / 2) var(--spacing-80); }
+    .opening, .about { gap: var(--spacing-24); }
+    .opening { margin-bottom: 0; }
+    .facts { margin-top: var(--spacing-8); }
+    section { gap: var(--spacing-48); }
+    .words { gap: var(--spacing-20); }
+  }
+  @media (min-width: 1200px) {
+    article { gap: var(--spacing-120); padding-block: var(--spacing-48) var(--spacing-120); }
+    /* HTML sırası dəyişmir: ekran oxuyucu əvvəl təsviri, sonra ekranları, sonra rolu oxuyur */
+    .opening { grid-template: "about facts" auto "core core" auto "note note" auto / minmax(0, 640px) minmax(0, 440px); justify-content: space-between; }
+    .about { grid-area: about; }
+    .core { grid-area: core; margin-top: var(--spacing-24); }
+    .note { grid-area: note; }
+    .facts { grid-area: facts; margin: 0; }
+  }
+</style>

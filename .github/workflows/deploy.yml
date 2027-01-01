@@ -1,0 +1,45 @@
+# Yeri: .github/workflows/deploy.yml. main-ə push yayımdır. Yoxlama keçməsə, deploy başlamır.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://${{ github.repository_owner }}.github.io # öz domeni qoşulanda bu iki sətir silinir
+    steps:
+      - uses: actions/checkout@v7
+      - id: node
+        run: echo "version=$(cat .nvmrc)" >> "$GITHUB_OUTPUT"
+      - uses: withastro/action@v6
+        with:
+          node-version: ${{ steps.node.outputs.version }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.63.0
+      - run: playwright install --with-deps chromium
+      - run: python scripts/check_site.py . --strict
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

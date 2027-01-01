@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Intro from '../components/Intro.astro';
+import Sky from '../components/Sky.astro';
+import { getSite } from '../lib/site';
+
+const { notFound, seo } = await getSite();
+---
+<BaseLayout title={seo.notFound.title} noindex={seo.notFound.noindex} contactSun={false}>
+  <div class="lost-page">
+    <Sky view="lost">
+      <Intro title={notFound.title} text={notFound.text} button={{ label: notFound.button, url: notFound.buttonUrl }} />
+    </Sky>
+  </div>
+</BaseLayout>
+
+<style>
+  .lost-page { padding-bottom: var(--spacing-16); }
+  @media (min-width: 768px) {
+    .lost-page { padding-bottom: var(--spacing-48); }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<a class="button text-label" href={href}><slot /></a>
+
+<style>
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    padding: var(--spacing-8) var(--spacing-24); border-radius: var(--radius-full);
+    background: var(--color-action-primary); color: var(--color-action-on-primary);
+    text-align: center; text-decoration: none;
+  }
+  .button:active { background: var(--color-action-primary-pressed); }
+  /* Düymə ilə fokus xətti arasında boşluq zolağı (D-07): gecə sarı xətt sarı düymə ilə birləşməsin */
+  .button:focus-visible { box-shadow: 0 0 0 3px var(--color-action-on-primary); }
+  @media (hover: hover) {
+    .button:hover:not(:active) { background: var(--color-action-primary-hover); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .button { transition: background-color var(--duration-hover) ease-out; }
+    .button:active { transition-duration: var(--duration-press); }
+  }
+  @media (forced-colors: active) {
+    .button { border: 2px solid; }
+  }
+  @media (min-width: 768px) {
+    .button { min-height: 56px; padding-inline: 30px; }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+/** Günəş və ya ay, dəniz. Kətanı src/lib/sea.ts çəkir. Kətan hazır olana qədər, JavaScript və ya WebGL
+    olmayanda aşağıdakı sadə CSS mənzərəsi görünür. Girişdə günəşə basmaq rejimi dəyişir (Day / Night açarı eyni işi görür), Say hello-da yox. */
+
+interface Props { toggle?: boolean }
+const { toggle = true } = Astro.props;
+---
+<div class="scene" aria-hidden="true">
+  <div class="water"></div>
+  <canvas class="sea"></canvas>
+  <div class="air"><span class="sun-moon" {...(toggle && { 'data-theme-toggle': '' })}></span></div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; }
+  .sea { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .water { position: absolute; inset: auto 0 0; height: var(--horizon); background: linear-gradient(var(--color-sea-far), var(--color-sea-near)); }
+  /* Üfüqdən yuxarı hissə: günəşin suyun altında qalan yarısı kəsilir */
+  .air { position: absolute; inset: 0 0 var(--horizon); overflow: hidden; pointer-events: none; }
+  .sun-moon {
+    position: absolute; left: calc(var(--sun-x, 50%) - var(--sun-radius)); top: calc(100% - var(--sun-visible));
+    width: calc(2 * var(--sun-radius)); height: calc(2 * var(--sun-radius)); border-radius: 50%;
+    background: linear-gradient(var(--color-disc-top), var(--color-disc-bottom) var(--sun-visible)); box-shadow: 0 0 calc(var(--sun-radius) * 0.8) calc(var(--sun-radius) * 0.25) var(--color-disc-glow);
+  }
+  .sun-moon[data-theme-toggle] { cursor: pointer; pointer-events: auto; }
+  :global([data-sea="ready"]) .sun-moon { background: none; box-shadow: none; }
+  /* Ana səhifədə günəş qalxaraq gəlir, ona görə kətandan əvvəl göstərilmir */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    :global([data-moving]:not([data-sea="ready"])) .sun-moon { background: none; box-shadow: none; }
+  }
+  @media (scripting: none) { .sun-moon[data-theme-toggle] { cursor: auto; } }
+</style>

@@ -1,0 +1,85 @@
+---
+import { getSite } from '../lib/site';
+import { sitePath } from '../lib/url';
+
+/** placeholder: görünməyən nüsxə. Səma bölməsində menyunun yerini tutur ki, mətn böyüyüb menyu
+    ikinci sətrə keçəndə başlıq onun altında qalmasın (Figma: «Menyunun yeri»). */
+interface Props { placeholder?: boolean }
+const { placeholder = false } = Astro.props;
+const { menu } = await getSite();
+const path = Astro.url.pathname;
+const current = (url: string) => (path === sitePath(url) ? 'page' : undefined);
+/** Case study Work-ün içindədir. */
+const inside = (url: string) => (url.endsWith('#work') && path.startsWith(sitePath('/work/')) ? 'true' : undefined);
+---
+{placeholder ? (
+  <div class="bar placeholder" aria-hidden="true">
+    <span class="name text-menu-name">{menu.name}</span>
+    <span class="links">{menu.links.map((link) => <span class="link text-menu" data-label={link.label}>{link.label}</span>)}</span>
+  </div>
+) : (
+  <header class="menu">
+    <nav class="bar">
+      <a class="name text-menu-name" href={sitePath()} aria-current={current('/')}>{menu.name}</a>
+      <ul class="links" role="list">
+        {menu.links.map((link) => {
+          const here = current(link.url) ?? inside(link.url);
+          return <li><a class="link text-menu" href={sitePath(link.url)} aria-current={here} data-label={link.label} {...(here && { 'data-active': '' })}>{link.label}</a></li>;
+        })}
+      </ul>
+    </nav>
+  </header>
+)}
+
+<script>
+  import { followSections } from '../lib/menu';
+  const nav = document.querySelector<HTMLElement>('.menu nav');
+  if (nav) followSections(nav);
+</script>
+
+<style>
+  .menu {
+    position: sticky; z-index: 10; top: var(--menu-top); align-self: start; justify-self: center;
+    width: calc(100% - 2 * var(--spacing-16)); max-width: 720px; margin-top: var(--spacing-16);
+  }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    padding: 4px 6px 4px 16px; border-radius: var(--radius-large);
+    background: var(--color-background-surface); box-shadow: var(--shadow-menu);
+  }
+  .placeholder { visibility: hidden; width: calc(100% - 2 * var(--spacing-8)); max-width: 720px; box-shadow: none; }
+  .links { display: flex; flex-wrap: wrap; column-gap: var(--spacing-8); margin: 0; padding: 0; list-style: none; }
+  .name, .link { display: flex; align-items: center; min-height: 48px; text-decoration: none; border-radius: 8px; }
+  .name { margin-inline: -8px; padding-inline: 8px; } /* fokus xətti hərflərə toxunmasın, yazının yeri dəyişmir */
+  .link { justify-content: center; min-width: 48px; padding-inline: 3px; }
+  /* Qalın yazının eni əvvəlcədən saxlanır ki, seçim dəyişəndə menyu tərpənməsin */
+  .link { flex-direction: column; }
+  .link::before { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+  /* Açıq səhifə və ya bölmə: qalın yazı və qalın xətt (A-09) */
+  .link[data-active] { position: relative; font-weight: 600; }
+  .link[data-active]::after { content: ""; position: absolute; inset: auto 0 0; border-bottom: 3px solid var(--color-border-strong); }
+  .menu :focus-visible { outline-offset: -3px; }
+
+  @media (hover: hover) {
+    a.name, a.link { text-decoration: underline transparent; text-underline-position: from-font; }
+    a.name:hover, a.link:hover { text-decoration-color: currentColor; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a.name, a.link { transition: text-decoration-color var(--duration-hover) ease-out; }
+  }
+  @media (forced-colors: active) {
+    a.name:not(:hover), a.link:not(:hover) { text-decoration: none; }
+    .menu .bar { border: 1px solid; }
+  }
+  @media (min-width: 768px) {
+    .menu { width: calc(100% - 2 * 36px); margin-top: 36px; }
+    .bar { padding: 8px 16px 8px 28px; border-radius: var(--radius-xlarge); }
+    .placeholder { width: calc(100% - 2 * var(--spacing-20)); }
+    .links { column-gap: var(--spacing-12); }
+    .link { padding-inline: 12px; }
+  }
+  /* Alçaq ekranda (telefon yan çevriləndə) menyu yer tutmasın deyə səhifə ilə birgə sürüşür */
+  @media (max-height: 499px) {
+    .menu { position: relative; top: 0; }
+  }
+</style>

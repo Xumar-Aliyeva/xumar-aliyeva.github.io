@@ -1,0 +1,51 @@
+---
+/** Bir şəkil, adı və izahı. mobileSrc varsa, telefonda kəsilmiş variant yüklənir. */
+import { getImage } from 'astro:assets';
+import type { CaseImage } from '../../content.config';
+import { getImageFile } from '../../lib/images';
+import type { InterfaceWords } from '../../lib/text';
+import Text from './Text.astro';
+
+interface Props { image: CaseImage; sizes: string; mobileSizes?: string; shadow?: boolean; eager?: boolean; caption?: boolean; interfaceWords?: InterfaceWords }
+const { image, sizes, mobileSizes, shadow = false, eager = false, caption = true, interfaceWords } = Astro.props;
+
+const variants = (src: string, format: 'avif' | 'webp') => {
+  const file = getImageFile(src);
+  // Şəkillər 3x çıxarılıb: 1x, 1.5x, 2x və 3x
+  const widths = [1 / 3, 1 / 2, 2 / 3, 1].map((part) => Math.round(file.width * part));
+  return getImage({ src: file, format, widths });
+};
+const [avif, webp] = await Promise.all([variants(image.src, 'avif'), variants(image.src, 'webp')]);
+const mobile = image.mobileSrc ? await Promise.all([variants(image.mobileSrc, 'avif'), variants(image.mobileSrc, 'webp')]) : null;
+const phone = '(max-width: 767.98px)';
+---
+<picture class:list={{ shadow, cropped: mobile }}>
+  {mobile && (
+    <source media={phone} type="image/avif" srcset={mobile[0].srcSet.attribute} sizes={mobileSizes} width={image.mobileWidth} height={image.mobileHeight} />
+    <source media={phone} type="image/webp" srcset={mobile[1].srcSet.attribute} sizes={mobileSizes} width={image.mobileWidth} height={image.mobileHeight} />
+  )}
+  <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
+  <img
+    src={webp.src} srcset={webp.srcSet.attribute} sizes={sizes} alt={image.alt}
+    width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async"
+  />
+</picture>
+{caption && (
+  <div class="caption">
+    <p class="text-label">{image.label}</p>
+    {image.caption && <p class="text-meta"><Text text={image.caption} interfaceWords={interfaceWords} /></p>}
+  </div>
+)}
+
+<style>
+  picture { display: block; }
+  img { width: 100%; }
+  /* filter yox, box-shadow: Safari hələ yüklənməmiş şəklin filter-ini səhifənin küncündə qara kvadrat kimi çəkir.
+     Künclər telefon ekranının öz künclərinə uyğundur */
+  .shadow img { border-radius: 10.8% / 5%; box-shadow: 0 11px 33px var(--color-screen-shadow); }
+  .caption { display: grid; gap: var(--spacing-4); }
+  p { overflow-wrap: anywhere; }
+  @media (max-width: 767.98px) {
+    .cropped img { border-radius: 0; box-shadow: none; }
+  }
+</style>

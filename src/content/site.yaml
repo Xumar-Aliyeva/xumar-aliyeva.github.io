@@ -1,0 +1,63 @@
+# Mətn təsdiqlənib. Dəyişiklik yalnız dizaynerin razılığı ilə.
+menu:
+  name: Xumar Aliyeva
+  links:
+  - label: Work
+    url: /#work
+  - label: About
+    url: /#about
+  - label: Contact
+    url: "#contact"
+theme:
+  legend: Theme
+  options:
+  - Day
+  - Night
+home:
+  title: Hi, I’m Xumar.
+  intro: I’m a UX/UI designer in Baku. I’m curious about how people use things, and I design to make that easier.
+  button: See my work
+  buttonUrl: "#work"
+  projectsHeading: Selected work
+  cardLink: View case study
+about:
+  title: About me
+  paragraphs:
+  - I studied economics and later became interested in design. I learned UX/UI on my own through books, online resources and practice in Figma.
+  - I like simple, clear screens that are easy to use. I test my designs with real people and use what I learn to improve them.
+  - In my free time, I work on my own projects to keep improving. Right now, I’m learning more about how to use AI in design.
+notFound:
+  title: This page doesn’t exist.
+  text: The link may be old or mistyped.
+  button: Go to home page
+  buttonUrl: /
+contact:
+  heading: Say hello
+  links:
+  - label: Email me
+    url: mailto:xumarsadiqova20@gmail.com
+    note: xumarsadiqova20@gmail.com
+    copied: Email address copied
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/xumar-aliyeva-12a579453
+  - label: Behance
+    url: https://www.behance.net/xumarsadiqova
+motion:
+  pause: Pause sea animation
+  play: Play sea animation
+designSystemToggle:
+  show: Show design system
+  hide: Hide design system
+seo:
+  home:
+    title: Xumar Aliyeva, UX/UI designer
+    description: I’m a UX/UI designer in Baku. I’m curious about how people use things, and I design to make that easier.
+  notFound:
+    title: Page not found
+    noindex: true
+  ogImage:
+    src: /og-image.png
+    width: 1200
+    height: 630
+    alt: Xumar Aliyeva, UX/UI designer in Baku
+skipLink: Skip to content

@@ -1,0 +1,17 @@
+---
+import About from '../components/About.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Intro from '../components/Intro.astro';
+import SelectedWork from '../components/SelectedWork.astro';
+import Sky from '../components/Sky.astro';
+import { getSite } from '../lib/site';
+
+const { home, seo } = await getSite();
+---
+<BaseLayout title={seo.home.title} description={seo.home.description}>
+  <Sky view="home">
+    <Intro title={home.title} text={home.intro} button={{ label: home.button, url: home.buttonUrl }} />
+  </Sky>
+  <SelectedWork />
+  <About />
+</BaseLayout>

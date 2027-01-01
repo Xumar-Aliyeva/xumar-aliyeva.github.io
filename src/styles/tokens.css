@@ -1,0 +1,203 @@
+/* Mənbə: Figma Variables və Text styles. Uyğun gəlməsə, Figma əsasdır. */
+:root {
+  color-scheme: light;
+  --color-text-primary: #10303a;
+  --color-text-inverse: #ffffff;
+  --color-background-page: #fffcf9;
+  --color-background-surface: #ffffff;
+  --color-background-sky-top: #ddf1f0;
+  --color-background-sky-bottom: #ffe2bf;
+  --color-action-primary: #c93a14;
+  --color-action-primary-hover: #a32d0e;
+  --color-action-primary-pressed: #7f2209;
+  --color-action-on-primary: #ffffff;
+  --color-action-secondary-hover: #ffe3b0;
+  --color-action-secondary-pressed: #f7a93b;
+  --color-action-card: #ffffff;
+  --color-action-on-card: #10303a;
+  --color-action-card-hover: #ffe3b0;
+  --color-action-card-pressed: #f7a93b;
+  --color-border-strong: #10303a;
+  --color-border-focus: #10303a;
+  --color-border-focus-inverse: #ffffff;
+  --color-wave-light: #bfe5e1;
+  --color-wave-mid: #6fc0c0;
+  --color-wave-deep: #17697a;
+  --color-sun-outer: #f7a93b;
+  --color-sun-inner: #f26b3a;
+  --color-moon-marks: #f26b3a;
+  --color-sky-stars: transparent;
+  --color-logo-ring: #17697a;
+  --color-logo-wave-top: #6fc0c0;
+  --color-logo-wave-bottom: #17697a;
+  --color-switch-selected: #ffe2bf;
+  --color-switch-on-selected: #10303a;
+  --color-project-memospend: #cfebdb;
+
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-120: 120px;
+
+  --radius-medium: 24px;
+  --radius-large: 28px;
+  --radius-xlarge: 40px;
+  --radius-full: 999px;
+
+  --font-family: "Instrument Sans Variable", "Instrument Sans", "Inter Variable", "Inter", sans-serif;
+
+  /* Telefon */
+  --text-display: 4.25rem;
+  --text-heading: 2.375rem;
+  --text-title: 2.125rem;
+  --text-section-title: 1.75rem;
+  --text-link-large: 1.5rem;
+  --text-body-large: 1.125rem;
+  --text-body: 1.125rem;
+  --text-label: 1rem;
+  --text-menu: 0.9375rem;
+  --text-meta: 0.9375rem;
+}
+
+/* Gecə. Figure 4 və 11-in kartları data-theme="light" alır. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-text-primary: #f1f5fa;
+  --color-text-inverse: #f1f5fa;
+  --color-background-page: #1e2c3d;
+  --color-background-surface: #34495f;
+  --color-background-sky-top: #1a2738;
+  --color-background-sky-bottom: #45627f;
+  --color-action-primary: #f7dfa0;
+  --color-action-primary-hover: #ffebb8;
+  --color-action-primary-pressed: #e6c877;
+  --color-action-on-primary: #1e2c3d;
+  --color-action-secondary-hover: #466079;
+  --color-action-secondary-pressed: #4f6b86;
+  --color-action-card: #f1f5fa; /* gecə kartın üstündə seçilsin: 7,7:1 */
+  --color-action-on-card: #1e2c3d;
+  --color-action-card-hover: #c9d8e6;
+  --color-action-card-pressed: #b5c8da;
+  --color-border-strong: #f1f5fa;
+  --color-border-focus: #f7dfa0;
+  --color-border-focus-inverse: #f1f5fa;
+  --color-wave-light: #3f6b86;
+  --color-wave-mid: #315670;
+  --color-wave-deep: #243f56;
+  --color-sun-outer: #c9d8e6;
+  --color-sun-inner: #ffffff;
+  --color-moon-marks: #e2ebf3;
+  --color-sky-stars: #c9d8e6;
+  --color-logo-ring: #c9d8e6;
+  --color-logo-wave-top: #3f6b86;
+  --color-logo-wave-bottom: #315670;
+  --color-switch-selected: #f7dfa0;
+  --color-switch-on-selected: #1e2c3d;
+  --color-project-memospend: #2a5548;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-text-primary: #10303a;
+  --color-text-inverse: #ffffff;
+  --color-background-page: #fffcf9;
+  --color-background-surface: #ffffff;
+  --color-background-sky-top: #ddf1f0;
+  --color-background-sky-bottom: #ffe2bf;
+  --color-action-primary: #c93a14;
+  --color-action-primary-hover: #a32d0e;
+  --color-action-primary-pressed: #7f2209;
+  --color-action-on-primary: #ffffff;
+  --color-action-secondary-hover: #ffe3b0;
+  --color-action-secondary-pressed: #f7a93b;
+  --color-action-card: #ffffff;
+  --color-action-on-card: #10303a;
+  --color-action-card-hover: #ffe3b0;
+  --color-action-card-pressed: #f7a93b;
+  --color-border-strong: #10303a;
+  --color-border-focus: #10303a;
+  --color-border-focus-inverse: #ffffff;
+  --color-wave-light: #bfe5e1;
+  --color-wave-mid: #6fc0c0;
+  --color-wave-deep: #17697a;
+  --color-sun-outer: #f7a93b;
+  --color-sun-inner: #f26b3a;
+  --color-moon-marks: #f26b3a;
+  --color-sky-stars: transparent;
+  --color-logo-ring: #17697a;
+  --color-logo-wave-top: #6fc0c0;
+  --color-logo-wave-bottom: #17697a;
+  --color-switch-selected: #ffe2bf;
+  --color-switch-on-selected: #10303a;
+  --color-project-memospend: #cfebdb;
+}
+
+/* Planşet */
+@media (min-width: 768px) {
+  :root {
+    --text-display: 5.5rem;
+    --text-heading: 3.5rem;
+    --text-title: 3.5rem;
+    --text-section-title: 2.5rem;
+    --text-link-large: 2.5rem;
+    --text-body-large: 1.5rem;
+    --text-body: 1.25rem;
+    --text-label: 1.125rem;
+    --text-menu: 1.0625rem;
+    --text-meta: 1.0625rem;
+  }
+}
+
+/* Kompüter */
+@media (min-width: 1200px) {
+  :root {
+    --text-display: 8rem;
+    --text-heading: 4rem;
+  }
+}
+
+/* Qalınlıq, sətir hündürlüyü, hərf arası */
+.text-display { font: 600 var(--text-display)/0.98 var(--font-family); letter-spacing: -0.045em; }
+.text-heading { font: 600 var(--text-heading)/1.05 var(--font-family); letter-spacing: -0.03em; }
+.text-title { font: 600 var(--text-title)/1.05 var(--font-family); letter-spacing: -0.03em; }
+.text-section-title { font: 600 var(--text-section-title)/1.12 var(--font-family); letter-spacing: -0.015em; }
+.text-link-large { font: 600 var(--text-link-large)/1.1 var(--font-family); letter-spacing: -0.02em; }
+.text-body-large { font: 400 var(--text-body-large)/1.48 var(--font-family); letter-spacing: 0em; }
+.text-body { font: 400 var(--text-body)/1.5 var(--font-family); letter-spacing: 0em; }
+.text-label { font: 500 var(--text-label)/1.3 var(--font-family); letter-spacing: 0em; }
+.text-menu { font: 500 var(--text-menu)/1.3 var(--font-family); letter-spacing: 0em; }
+.text-meta { font: 400 var(--text-meta)/1.4 var(--font-family); letter-spacing: 0em; }
+
+/* Figma-da var, başlanğıc paketində yox idi */
+:root {
+  --text-menu-name: 0.9375rem;                     /* Phone/Menu name */
+  --text-switch: 1rem;                             /* Phone/Label, bütün ekranlarda eyni */
+  --color-screen-shadow: rgb(13 38 26 / 0.1);      /* MemoSpend ekranlarının kölgəsi, #0D261A1A */
+  --shadow-menu: 0 4px 20px rgb(16 48 58 / 0.14);  /* Menu/Shadow, #10303A24 */
+}
+@media (min-width: 768px) {
+  :root { --text-menu-name: 1.125rem; }            /* Desktop/Menu name */
+}
+.text-menu-name { font: 600 var(--text-menu-name)/1.3 var(--font-family); letter-spacing: 0em; }
+.text-switch { font: 500 var(--text-switch)/1.3 var(--font-family); letter-spacing: 0em; }
+
+/* Hərəkət (D-09). Müddət və məsafələr Figma-dakı «Hərəkətli səma» ilə eynidir */
+:root {
+  --duration-press: 0.1s;
+  --duration-hover: 0.15s;      /* düymə və menyu */
+  --duration-lift: 0.25s;       /* kart və Say hello linki */
+  --duration-theme: 0.4s;       /* gündüz və gecə: rənglər */
+  --duration-wave: 0.9s;        /* Say hello-da dalğa bir dəfə yellənir */
+}
+
+/* Sadə mənzərə: kətan hazır olana qədər və JavaScript olmayanda. Canlı dənizin rəngləri src/lib/sea-shader.ts faylındadır */
+:root, [data-theme="light"] { --color-sea-far: #e6cba6; --color-sea-near: #17697a; --color-sea-deep: #17697a; --color-disc-top: #fffbe9; --color-disc-bottom: #ffe7a6; --color-disc-glow: rgb(255 196 104 / 0.8); }
+[data-theme="dark"] { --color-sea-far: #4f7088; --color-sea-near: #1c3448; --color-sea-deep: #1c3448; --color-disc-top: #ffffff; --color-disc-bottom: #d3dfea; --color-disc-glow: rgb(207 224 239 / 0.3); }

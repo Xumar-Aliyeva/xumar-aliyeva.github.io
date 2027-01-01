@@ -1,0 +1,78 @@
+---
+/** Figure 11: rənglər, şrift nümunələri və komponentlər. Kartlar gecə də açıq qalır.
+    Rəng tokenin sonundakı koddan, nümunənin ölçüsü və qalınlığı üslubun adından oxunur («34 Bold»). */
+import type { CaseFigure } from '../../content.config';
+import Screen from './Screen.astro';
+
+interface Props { figure: CaseFigure }
+const { figure } = Astro.props;
+const { palette = [], typography = [], images } = figure;
+
+const weights: Record<string, number> = { Regular: 400, SemiBold: 600, Bold: 700 };
+// iOS mətn üslubları: ölçü → [sətir hündürlüyü, hərf arası %]
+const metrics: Record<number, [number, number]> = {
+  34: [41, -2.18], 32: [38, -2.16], 22: [28, -1.83], 17: [22, -1.28], 15: [20, -0.88], 13: [18, -0.32], 12: [16, 0.05],
+};
+const sampleStyle = (style: string) => {
+  const [, size, weight] = style.match(/(\d+) (\w+)$/)!;
+  const [line, spacing] = metrics[Number(size)] ?? [Number(size) * 1.3, 0];
+  return `font-size:${Number(size) / 16}rem;line-height:${(line / Number(size)).toFixed(3)};letter-spacing:${spacing / 100}em;font-weight:${weights[weight]}`;
+};
+---
+<div class="system" data-theme="light">
+  <div class="card colours">
+    <h3>{figure.paletteTitle}</h3>
+    <ul role="list" class="palette">
+      {palette.map((color) => (
+        <li>
+          <span class="swatch" style={`background:${color.token.slice(-7)}`} aria-hidden="true" />
+          <span class="words"><span class="text-label">{color.name}</span> <span class="text-meta">{color.token}</span></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="card">
+    <h3>{figure.typographyTitle}</h3>
+    <ul role="list" class="type">
+      {typography.map(({ sample, style }) => <li><span class="sample" style={sampleStyle(style)}>{sample}</span> <span class="text-meta">{style}</span></li>)}
+    </ul>
+    {figure.typographyNote && <p class="text-meta">{figure.typographyNote}</p>}
+  </div>
+  {images.map((image) => (
+    <div class="card">
+      <h3>{image.label}</h3>
+      <div class="components"><Screen image={image} sizes="(min-width: 768px) 361px, calc(100vw - 120px)" caption={false} /></div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .system { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-24); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--spacing-20); min-width: 0; padding: var(--spacing-20); border-radius: var(--radius-medium); background: var(--color-background-surface); }
+  h3 { font: 500 var(--text-label)/1.3 var(--font-family); }
+  ul { display: grid; gap: var(--spacing-20); margin: 0; padding: 0; list-style: none; }
+  /* Mətn böyüyəndə sözlər rəngin altına keçir */
+  .palette li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-8) var(--spacing-16); }
+  .swatch { width: 48px; height: 48px; border: 1px solid #dce8df; border-radius: 9px; }
+  .words { flex: 1 1 9rem; display: grid; min-width: 0; overflow-wrap: anywhere; }
+  .type li { display: grid; justify-items: start; gap: var(--spacing-4); }
+  .sample { color: #1f2a24; font-family: "Inter Variable", "Inter Sample", sans-serif; overflow-wrap: anywhere; }
+  .components { max-width: 361px; }
+  @media (forced-colors: active) {
+    .card { border: 1px solid; }
+    .swatch { forced-color-adjust: none; }
+  }
+  @media (min-width: 768px) {
+    .card { gap: var(--spacing-24); padding: var(--spacing-32); }
+    h3 { font: 400 var(--text-body-large)/1.48 var(--font-family); }
+    ul { gap: var(--spacing-24); }
+    .palette { grid-template-columns: repeat(auto-fit, minmax(max(14rem, 40%), 1fr)); }
+    .type li { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+    .sample { min-width: 216px; }
+  }
+  @media (min-width: 1200px) {
+    .system { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-48) var(--spacing-32); }
+    .colours { grid-column: 1 / -1; }
+    .palette { column-gap: var(--spacing-32); }
+  }
+</style>

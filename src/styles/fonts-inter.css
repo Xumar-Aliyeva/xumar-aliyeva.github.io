@@ -1,0 +1,18 @@
+/* Inter yalnız Instrument Sans-da olmayan işarələr (₼, ə, ⚠) və Figure 11-dəki nümunələr üçündür.
+   İşarələrin faylı kəsilib: tam fayllar 180 KB-dır, bunlar 5 KB-dan azdır. */
+@font-face {
+  font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("../assets/fonts/inter-manat-schwa.woff2") format("woff2");
+  unicode-range: U+20BC, U+0259, U+018F;
+}
+@font-face {
+  font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("../assets/fonts/inter-warning.woff2") format("woff2");
+  unicode-range: U+26A0;
+}
+/* Ayrı ad: əsas mətndə heç vaxt yüklənmir */
+@font-face {
+  font-family: "Inter Sample"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0-FF;
+}

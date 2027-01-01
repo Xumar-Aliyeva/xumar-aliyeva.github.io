@@ -1,0 +1,451 @@
+# Mətn təsdiqlənib. Dəyişiklik yalnız dizaynerin razılığı ilə.
+title: MemoSpend
+slug: memospend
+order: 1
+seo:
+  title: MemoSpend, case study by Xumar Aliyeva
+  description: Budgeting for people who log expenses days later.
+description: Budgeting for people who log expenses days later.
+meta: Mobile app, 2026
+cardColor: var(--color-project-memospend)
+cardImages:
+  files:
+  - images/memospend/fig01-expense-form.webp
+  - images/memospend/fig01-home.webp
+  - images/memospend/fig01-budget.webp
+  alt: 'Three MemoSpend screens: the expense form, the home screen and the budget.'
+# Proqramın dilində olan sözlər: ekran oxuyucu onları azərbaycanca oxusun
+interfaceWords:
+  lang: az
+  words: [Dünən, Daha biri, Boş ver, Xərc olmayıb, Əlavə et, Sil]
+byline: Designed by Xumar Aliyeva, UX/UI designer
+intro: 'MemoSpend is a mobile app I designed for logging everyday expenses and keeping an eye on a monthly limit. It’s a self-initiated learning project: the outcome is a design and a clickable prototype, and the app hasn’t been released.'
+coreScreens:
+  id: figure-1
+  title: Figure 1. Three core screens
+  text:
+  - 'The app answers three questions: how much is left, how do I log an expense fast, and how do I set a limit.'
+  images:
+  - src: images/memospend/fig01-home.webp
+    width: 840
+    height: 1826
+    label: Home
+    caption: What’s left and the latest expenses. The category breakdown lives in Statistics.
+    alt: 'Home screen for October 2026: 446 of 1,200 manat spent, 754 left, with recent expenses listed by day.'
+  - src: images/memospend/fig01-expense-form.webp
+    width: 840
+    height: 1826
+    label: Expense form
+    caption: 'A bottom sheet opened from the “+” button: amount, category, date.'
+    alt: Expense form with 45.80 manat, Groceries selected, the date set to today, and One more and Save buttons.
+  - src: images/memospend/fig01-budget.webp
+    width: 840
+    height: 1826
+    label: Budget
+    caption: The monthly limit and category shares have their own tab.
+    alt: Budget screen with a 1,200 manat monthly limit, and Groceries and the remaining categories below it.
+note: The app’s interface is in Azerbaijani. The images keep the original screens and translate the annotations.
+facts:
+- 'Role: sole designer (research, structure, wireframes, visual design, design system, prototype, testing)'
+- 'Timeline: 4 weeks, October–November 2026'
+- 'Platform: iOS, with Android variants'
+sections:
+- heading: Where it started
+  paragraphs:
+  - 'The key finding came from one interview: the person logged expenses in the evening or a few days later, sometimes two or three days at once, and once dropped the app entirely before starting again. One interview is a serious limitation, so I checked it against academic papers and App Store reviews, and later in a usability test.'
+  - I also went through Money Manager, Spendee and Wallet myself. One of them added a ₼1,200 overall limit and a ₼400 groceries limit together and showed ₼1,600.
+  - 'My targets: log an expense in 15 seconds, set a limit without help, and answer “where did my money go?” within 30 seconds.'
+  figures: []
+- heading: I built the home screen twice
+  paragraphs:
+  - 'In the first wireframe, the same bar meant “share of total spending” on Home and “how much of the limit is spent” on Budget: Groceries showed 33% in one place and 36% in the other.'
+  - Instead of adding another marker, I changed what Home is for. It now answers “how much is left?” and “what did I log recently?”, and the category breakdown moved to Statistics.
+  figures:
+  - id: figure-2
+    title: Figure 2
+    text:
+    - 'The same bar showed two different percentages on two screens. Now the bar has one meaning only: how much of the limit is spent.'
+    - 'First screen: the original wireframe was later updated, so it is reconstructed with the same structure. Both percentages use the same month: ₼145.80 / ₼446.00 and ₼145.80 / ₼400.'
+    images:
+    - src: images/memospend/fig02-before-home.webp
+      width: 840
+      height: 1826
+      label: 'Before: Home'
+      caption: 'Groceries bar at 33%: share of total spending.'
+      alt: 'First version of Home: four categories with bars. Groceries is outlined and shows 33%.'
+      mobileSrc: images/memospend/fig02-before-home-mobile.webp
+      mobileWidth: 930
+      mobileHeight: 417
+    - src: images/memospend/fig02-budget.webp
+      width: 840
+      height: 1826
+      label: Budget
+      caption: 'Groceries bar at 36%: part of its limit spent. This meaning stayed.'
+      alt: 'Budget screen with Groceries outlined: 145.80 of 400 manat spent.'
+      mobileSrc: images/memospend/fig02-budget-mobile.webp
+      mobileWidth: 930
+      mobileHeight: 384
+    - src: images/memospend/fig02-now-home.webp
+      width: 840
+      height: 1826
+      label: 'Now: Home'
+      caption: Category bars moved to Statistics. The card shows the overall limit, with recent expenses below.
+      alt: 'Current Home: a dark green limit card with recent expenses below and no category bars.'
+      mobileSrc: images/memospend/fig02-now-home-mobile.webp
+      mobileWidth: 930
+      mobileHeight: 898
+- heading: 'One expense: “+”, amount, category, save'
+  paragraphs:
+  - The form is a bottom sheet opened from the “+” button. The amount field is focused straight away, categories sit in a grid of the five used most in the last 90 days, and the date has “Today”, “Yesterday” and “Calendar” chips.
+  - “One more” clears the form but keeps the date, so someone logging several expenses in the evening picks the date once.
+  figures:
+  - id: figure-3
+    title: Figure 3. Two of yesterday’s expenses, one date pick
+    text: []
+    images:
+    - src: images/memospend/fig03-first-expense.webp
+      width: 840
+      height: 1826
+      label: 1. First expense
+      caption: Groceries ₼45.80, date “Yesterday” (Dünən). Then “One more” (Daha biri) is tapped.
+      alt: Expense form with 45.80 manat in Groceries. The Yesterday date and the One more button are outlined.
+    - src: images/memospend/fig03-second-expense.webp
+      width: 840
+      height: 1826
+      label: 2. Second expense
+      caption: Amount and category are cleared; the date stays on “Yesterday”.
+      alt: The same form with the amount and category cleared. The date is still Yesterday.
+- heading: Category limits sit inside the overall limit
+  paragraphs:
+  - 'Budget got its own tab. A limit is set in two steps, and the second step calculates right away: “₼400 of ₼1,200 allocated, ₼800 for the remaining categories”.'
+  - Shares can’t go over the limit, so the total always equals it.
+  figures:
+  - id: figure-4
+    title: Figure 4. The overall limit is split, not added to
+    text: []
+    images:
+    - src: images/memospend/fig04-set-limit.webp
+      width: 870
+      height: 1891
+      label: Setting a limit, step 2
+      caption: 'The screen calculates right away: “₼400 allocated, ₼800 for the remaining categories”.'
+      alt: 'Step 2 of setting a limit: Groceries has 400 manat, the other categories have no limit yet.'
+    # part: bölgünün payı, color: MemoSpend-in öz rəngi, over: limitdən artıq hissə
+    diagram:
+    - name: MemoSpend
+      total: Overall limit · ₼1,200
+      parts:
+      - label: Groceries · ₼400
+        part: 1
+        color: '#0A522A'
+      - label: Remaining categories · ₼800
+        part: 2
+        color: '#BFD8C7'
+      note: 400 + 800 = ₼1,200. If the shares go over the limit, saving is blocked.
+    - name: In one of the apps I tested
+      total: Total · ₼1,600
+      parts:
+      - label: Overall limit · ₼1,200
+        part: 3
+        color: '#C9D1CD'
+      - label: + Groceries ₼400
+        part: 1
+        color: '#FFF7E6'
+        over: true
+      note: ⚠ The category limit was added to the overall limit, so the total looked bigger than the limit.
+- heading: No red when the limit is exceeded
+  paragraphs:
+  - At 80% the bar turns amber and one notification is sent. Over the limit, the card says “₼50.00 over the limit” with a ⚠ instead of showing a negative number, and logging isn’t blocked.
+  - Going over the limit is information, not an error, and the colour never works alone.
+  figures:
+  - id: figure-5
+    layout: cards
+    title: Figure 5
+    text:
+    - 'At 80% the bar turns amber; over the limit it says “over the limit” with a ⚠. Colour never works alone: the icon and the text say the same thing.'
+    images:
+    - src: images/memospend/fig05-within-limit.webp
+      width: 1056
+      height: 363
+      label: Within the limit
+      caption: 'Dark green card: how much is spent and how much is left.'
+      alt: 'Dark green card: 446 manat spent, 754 left of 1,200.'
+    - src: images/memospend/fig05-80-percent.webp
+      width: 1056
+      height: 363
+      label: 80% threshold passed
+      caption: The bar turns amber and one notification is sent.
+      alt: 'White card with an amber bar and a warning icon: 1,000 manat spent, 83% of the limit, 200 left.'
+    - src: images/memospend/fig05-over-limit.webp
+      width: 1056
+      height: 465
+      label: Limit exceeded
+      caption: “₼50.00 over the limit” and ⚠. No negative number, and logging isn’t blocked.
+      alt: 'Card with an amber outline and a warning icon: 1,250 manat spent, 50 over the limit.'
+- heading: A quiet reminder for forgotten days
+  paragraphs:
+  - If some of the last seven days are empty, a card appears on Home. It isn’t a push notification and only shows when the app is opened.
+  - In the list of days, “No expenses” tells a day without spending apart from a forgotten one, so the app doesn’t ask about it again.
+  figures:
+  - id: figure-6
+    title: Figure 6
+    text:
+    - A day marked “No expenses” leaves the list, and the app doesn’t ask about it again.
+    images:
+    - src: images/memospend/fig06-card.webp
+      width: 840
+      height: 1826
+      label: 1. Card
+      caption: Shows only when the app is opened. No push notification; “Dismiss” (Boş ver) closes the card.
+      alt: 'Home with a reminder card: no expenses logged on 4 of the last 7 days. Buttons: Dismiss and Add.'
+    - src: images/memospend/fig06-empty-days.webp
+      width: 840
+      height: 1826
+      label: 2. Empty days
+      caption: 'Two choices per day: “No expenses” (Xərc olmayıb) and “Add” (Əlavə et).'
+      alt: List of four days without expenses, each with No expenses and Add buttons.
+    - src: images/memospend/fig06-no-expenses.webp
+      width: 840
+      height: 1826
+      label: 3. “No expenses” tapped
+      caption: The day leaves the list; a day without spending is told apart from a forgotten one.
+      alt: The list now has three days. A message says there were no expenses on 26 October, with an Undo button.
+- heading: “Undo” instead of a confirmation dialog
+  paragraphs:
+  - Here I went against the recommendation from a heuristic review. A deleted expense comes back in full with “Undo” within 5 seconds, so I removed the confirmation step.
+  - 'I kept confirmation only where more is lost: leaving a filled-in form, removing the limit, and hiding a category that has a limit.'
+  figures:
+  - id: figure-7
+    title: Figure 7
+    text:
+    - No extra question for a step that’s easy to reverse. Confirmation stays only where more can be lost.
+    images:
+    - src: images/memospend/fig07-swipe-left.webp
+      width: 732
+      height: 1591
+      label: 1. Swipe left
+      caption: “Delete” (Sil) appears, with no confirmation.
+      alt: Utilities expense swiped left, showing a red Delete button.
+    - src: images/memospend/fig07-undo.webp
+      width: 732
+      height: 1591
+      label: 2. Deleted · Undo
+      caption: The message stays for 5 seconds; within that time the expense comes back in full.
+      alt: 'Home after deleting: a message says Utilities, 32 manat, was deleted, with an Undo button.'
+    - src: images/memospend/fig07-leave-form.webp
+      width: 732
+      height: 1591
+      label: '3. Confirmation kept: leaving the form'
+      caption: What was typed in a filled form could be lost.
+      alt: 'Dialog over the expense form with two choices: leave without saving or keep editing.'
+    - src: images/memospend/fig07-remove-limit.webp
+      width: 732
+      height: 1591
+      label: '4. Confirmation kept: removing the limit'
+      caption: The limit and category shares are removed together.
+      alt: Dialog asking whether to remove the limit, with Cancel and Delete buttons.
+- heading: No donut chart in Statistics
+  paragraphs:
+  - In the competing apps I found the answer faster in the sorted list under the donut chart than in the chart itself.
+  - So Statistics shows the month’s total and categories sorted by amount, each with the amount, the percentage and one thin bar.
+  figures:
+  - id: figure-8
+    title: Figure 8
+    text:
+    - Categories are sorted by amount. Each row has the amount, the percentage and a thin one-colour bar.
+    images:
+    - src: images/memospend/fig08-statistics.webp
+      width: 840
+      height: 1826
+      label: Statistics
+      caption: The month’s total as a large number, sorted categories below, and columns for the last six months.
+      alt: 'Statistics screen: 446 manat spent this month. Children 150, Groceries 145.80, Utilities 82, Household 68.20.'
+    - src: images/memospend/fig08-category.webp
+      width: 840
+      height: 1826
+      label: Category detail
+      caption: The Groceries limit, the month’s spending and a list by day.
+      alt: 'Groceries screen: 145.80 of 400 manat spent, with two expenses, on 30 and 25 October.'
+- heading: What the test showed
+  paragraphs:
+  - 'Unmoderated test in Maze, on phones, with 12 people:'
+  figures: []
+  list:
+  - 'Set a monthly limit: 11/12 without help, median 29 s'
+  - 'Where did the money go: 12/12 found it, 9/12 under 30 s'
+  - 'Fill in forgotten days: 11/12; 10/12 explained “No expenses” correctly'
+  - 'Add an expense: 11/12 completed; timing not reliable'
+  after:
+  - Maze’s task panel covered the “+” button and the tab bar on phones. I published the test without checking it on a phone, so the two speed targets were neither confirmed nor ruled out. Entering the amount was also simulated, so real typing speed still needs a separate test.
+- heading: What I changed, and what I haven’t
+  paragraphs:
+  - The reminder card matched the screen background and was easy to miss. It’s now a white card with a filled “Add” button, to be tested in the next round.
+  - In the forgotten days list, a few people tapped the wrong row. This test couldn’t tell whether the rows looked too alike or some were inactive in the prototype, so I’ll make every row work and test again before picking one of two variants.
+  figures:
+  - id: figure-9
+    title: 'Figure 9. After the test: the reminder card'
+    text: []
+    images:
+    - src: images/memospend/fig09-before.webp
+      width: 840
+      height: 1826
+      label: Before, reconstructed for comparison
+      caption: Card background matches the screen; both buttons carry the same weight.
+      alt: 'Old reminder card: the same pale colour as the screen, with two light buttons.'
+      mobileSrc: images/memospend/fig09-before-mobile.webp
+      mobileWidth: 930
+      mobileHeight: 312
+    - src: images/memospend/fig09-after.webp
+      width: 840
+      height: 1826
+      label: After
+      caption: 'White card, filled “Add”. Status: changed, to be tested in the next round.'
+      alt: 'New reminder card: white, with a dark green Add button.'
+      mobileSrc: images/memospend/fig09-after-mobile.webp
+      mobileWidth: 930
+      mobileHeight: 312
+  - id: figure-10
+    title: 'Figure 10. Forgotten days list: first I’ll check the cause'
+    text:
+    - This test couldn’t tell why people tapped the wrong row. First I’ll make every row work and test the same list again.
+    images:
+    - src: images/memospend/fig10-current.webp
+      width: 840
+      height: 1826
+      label: Current (tested)
+      caption: Date in 17 Regular. Two large buttons per row; all four rows look alike.
+      alt: List of forgotten days as tested, with regular-weight dates and two filled buttons in each row.
+    - src: images/memospend/fig10-variant-a.webp
+      width: 840
+      height: 1826
+      label: Variant A
+      caption: 'Typography only: date in 20 Semi Bold. Buttons and behaviour stay the same.'
+      alt: The same list with larger, bolder dates.
+    - src: images/memospend/fig10-variant-b.webp
+      width: 840
+      height: 1826
+      label: Variant B
+      caption: A plus a lighter “No expenses” text button, so “Add” stands out.
+      alt: The list with larger dates. No expenses is plain text, and only Add is a filled button.
+- heading: Visual system
+  paragraphs:
+  - Colour, sizing and type are tokens in Figma Variables, in three layers. Text pairs were checked for contrast, for example secondary text on white at 5.6:1.
+  # four times düzdür: v1 → v2 → v3 → v3.1 → v4, yəni dörd dəyişiklik. Figure 12-də v2 və v3.1 göstərilmir
+  - I changed the colour system four times; thanks to tokens, each change reached all 76 screens at once. The final green monochrome was made after the test and hasn’t been tested with users yet.
+  figures:
+  - id: brand
+    layout: logos
+    title: Brand. The app’s green comes from the logo
+    text:
+    - Logo and app icon on light and dark backgrounds.
+    - 'Logo: my concept. I generated drafts with an AI image tool and guided them through several rounds of changes until the result matched what I had in mind.'
+    images:
+    - src: images/memospend/logo-light.webp
+      width: 688
+      height: 688
+      label: Logo · Light
+      caption: ''
+      alt: 'MemoSpend logo on a cream background: a green wallet with a letter M and a receipt with a dollar sign.'
+    - src: images/memospend/logo-dark.webp
+      width: 688
+      height: 688
+      label: Logo · Dark
+      caption: ''
+      alt: The same logo on a black background.
+    - src: images/memospend/app-icon-light.webp
+      width: 288
+      height: 288
+      label: App icon · Light
+      caption: ''
+      alt: 'App icon on a cream background: the wallet and receipt without the name.'
+    - src: images/memospend/app-icon-dark.webp
+      width: 288
+      height: 288
+      label: App icon · Dark
+      caption: ''
+      alt: The same icon on a black background.
+  - id: figure-11
+    title: Figure 11. Design system
+    text:
+    - 'Colour, sizing and type are Figma Variables in three layers: palette, semantic, component. Change one token and all 76 screens update.'
+    images:
+    - src: images/memospend/fig11-components.webp
+      width: 1083
+      height: 1986
+      label: Components
+      caption: ''
+      alt: 'MemoSpend components: buttons, date chips, amount, text field, reminder card, expense row, budget card and progress bar.'
+    paletteTitle: Colour
+    palette:
+    - name: Background
+      token: 'bg/app · mint/50 · #F2F6F3'
+    - name: Card
+      token: 'bg/surface · neutral/0 · #FFFFFF'
+    - name: Chip, segment
+      token: 'bg/subtle · mint/100 · #E6EFE8'
+    - name: Primary button
+      token: 'action/primary · green/600 · #0A522A'
+    - name: Budget card
+      token: 'hero/bg-start · green/850 · #0E3B26'
+    - name: Primary text
+      token: 'text/primary · neutral/900 · #1F2A24'
+    - name: Secondary text · 5.6:1
+      token: 'text/secondary · neutral/600 · #5B6B63'
+    - name: Input border · 3.4:1
+      token: 'border/input · mint/600 · #6B9478'
+    - name: Warning · 5.0:1
+      token: 'progress/fill-over · amber/700 · #B45309'
+    - name: Warning background
+      token: 'status/warning/bg · amber/50 · #FFF7E6'
+    typographyTitle: Typography · Inter
+    # Səhifənin ingiliscə mətnində məbləğ ₼754.00 formatındadır, 754,00 ₼ yalnız proqramın ekranlarındadır
+    typography:
+    - sample: Budget
+      style: Title/Large · 34 Bold
+    - sample: ₼446.00
+      style: Amount/Hero · 32 Bold
+    - sample: October 2026
+      style: Title/Medium · 22 Bold
+    - sample: Within the limit
+      style: Title/Small · 17 SemiBold
+    - sample: Most per month?
+      style: Body/Large · 17 Regular
+    - sample: ₼45.80
+      style: Amount/Row · 17 SemiBold
+    - sample: ₼754.00 left
+      style: Body/Medium · 15 Regular
+    - sample: Save
+      style: Label/Button · 17 SemiBold
+    - sample: 30 October, Friday
+      style: Body/Small · 13 Regular
+    - sample: Step 2 / 2
+      style: Caption · 12 Regular
+    typographyNote: Tabular figures for amounts.
+  - id: figure-12
+    title: Figure 12. The same screen in three versions
+    text:
+    - v1 and v3 are recoloured; v2 and v3.1 were in-between steps and aren’t shown.
+    images:
+    - src: images/memospend/fig12-v1.webp
+      width: 840
+      height: 1826
+      label: v1 · Calm green
+      caption: White budget card, reminder in the background colour. Looked monotonous after the test.
+      alt: 'Home in version 1: white budget card on a pale background, with green buttons.'
+    - src: images/memospend/fig12-v3.webp
+      width: 840
+      height: 1826
+      label: v3 · Bright
+      caption: Cream background, teal reminder, yellow “+”, a colour per category. The screen got busy.
+      alt: 'Home in version 3: cream background, teal reminder card, yellow plus button and category icons in different colours.'
+    - src: images/memospend/fig12-v4.webp
+      width: 840
+      height: 1826
+      label: v4 · Green monochrome
+      caption: Accent only on the budget card and primary buttons. Not yet tested with users.
+      alt: 'Home in version 4: pale background, dark green budget card and dark green Add button.'
+- heading: What I’d do differently
+  paragraphs:
+  - Test the Maze link on my own phone before publishing. Try colour on one or two screens before changing the whole system. Run more interviews before testing.
+  - 'Note: I used an AI assistant for research drafts, the heuristic review, documentation and repetitive Figma work. I chose the problem, made the decisions, ran the test and checked the results myself.'
+  figures: []

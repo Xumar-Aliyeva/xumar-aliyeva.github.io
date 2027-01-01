@@ -1,0 +1,144 @@
+---
+/** Layihə kartı. featured: birinci, böyük kart. Qalanları planşet və kompüterdə iki-iki düzülür.
+    Şəkil: 3 telefon ekranı və ya 1 şəkil (məzmun faylında cardImages.files). */
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import ArrowIcon from '../assets/svg/icon-arrow.svg';
+import { getImageFile } from '../lib/images';
+import { sitePath } from '../lib/url';
+
+interface Props { id: string; project: CollectionEntry<'projects'>['data']; linkText: string; featured?: boolean }
+const { id, project, linkText, featured = false } = Astro.props;
+const { files, alt } = project.cardImages;
+const screens = files.length === 3 ? files : [];
+---
+<article class:list={['card', featured ? 'featured' : 'half']} style={`--card-color:${project.cardColor}`}>
+  <div class="content">
+    <div class="intro">
+      <div class="text">
+        <h3 class="title">{project.title}</h3>
+        <p class="description">{project.description}</p>
+        <p class="meta text-meta">{project.meta}</p>
+      </div>
+      <a class="link text-label" href={sitePath(`work/${id}/`)}>
+        <span class="visually-hidden">{project.title}, </span><span class="button">{linkText}<ArrowIcon width="20" height="20" /></span>
+      </a>
+    </div>
+    {screens.length > 0 ? (
+      <div class="screens" role="img" aria-label={alt}>
+        {screens.map((src, index) => (
+          <Picture
+            src={getImageFile(src)} alt="" formats={['avif']} fallbackFormat="webp" widths={[280, 420, 560, 840]}
+            sizes={index === 1 ? '(min-width: 1200px) 264px, (min-width: 768px) 244px, 139px' : '(min-width: 1200px) 222px, (min-width: 768px) 200px, 116px'}
+            pictureAttributes={{ class: `screen screen-${index + 1}` }} style={`aspect-ratio:${getImageFile(src).width}/${getImageFile(src).height}`}
+          />
+        ))}
+      </div>
+    ) : (
+      <Picture
+        src={getImageFile(files[0])} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[420, 840, 1200]}
+        sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 90vw" pictureAttributes={{ class: 'cover' }}
+      />
+    )}
+  </div>
+</article>
+
+<style>
+  /* Kart üç hissədir: mətn, link və şəkil. Şəklin aşağısı kartın kənarında kəsilir. */
+  .card {
+    position: relative; overflow: hidden; container-type: inline-size;
+    border-radius: var(--radius-large); background: var(--card-color);
+  }
+  .content { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+  .intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-16); padding: var(--spacing-24) var(--spacing-24) 0; }
+  .text { display: grid; gap: var(--spacing-8); }
+  /* Hədd: D-11. Üçüncü dəyər: 360 px-dən dar ekranda «MemoSpend» uzunluqda söz ortadan qırılmasın */
+  .title { font: 600 min(var(--text-title), 48px, (100cqi - 48px) / 5.9)/1.05 var(--font-family); letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  .description { font: 400 var(--text-body-large)/1.48 var(--font-family); }
+
+  /* Kartın hamısı kliklənir. Düymənin hover rəngi yalnız siçan düymənin üstündə olanda görünür */
+  .link { color: inherit; text-decoration: none; }
+  .link::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; }
+  .button {
+    position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: var(--spacing-8);
+    min-height: 48px; padding: var(--spacing-8) var(--spacing-20); border-radius: var(--radius-full);
+    background: var(--color-action-card); color: var(--color-action-on-card);
+  }
+  .button :global(svg) { flex: none; }
+  .button :global(path) { stroke-width: 3.6; } /* 20 px ölçüdə 2 px xətt */
+  .button:active { background: var(--color-action-card-pressed); box-shadow: inset 0 0 0 2px var(--color-action-on-card); }
+  @media (hover: hover) {
+    .button:hover:not(:active) { background: var(--color-action-card-hover); box-shadow: inset 0 0 0 2px var(--color-action-on-card); }
+  }
+  /* Siçan kartın üstündə olanda ekranlar 12 px qalxır (D-09). Aşağısı kartın kənarında kəsildiyi üçün boşluq yaranmır */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .button { transition: background-color var(--duration-hover) ease-out, box-shadow var(--duration-hover) ease-out; }
+    .button:active { transition-duration: var(--duration-press); }
+    .screens, .content :global(.cover img) { transition: transform var(--duration-lift) ease-out; }
+    .card:hover .screens, .card:hover .content :global(.cover img) { transform: translateY(-12px); }
+  }
+  .link:focus-visible { outline: none; }
+  .card:has(.link:focus-visible) { outline: 3px solid var(--color-border-focus); outline-offset: 0; }
+  @media (forced-colors: active) {
+    .card, .button { border: 1px solid; }
+  }
+
+  /* Üç telefon ekranı. --u: kartın eninə görə miqyas (yalnız kompüterdə dəyişir) */
+  .screens {
+    --u: 1px; --center-width: 138.38; --side-width: 115.94; --side-top: 54;
+    --form-x: -103.03; --home-x: 6.19; --budget-x: 118.97;
+    position: relative; flex: none; height: calc(284 * var(--u)); margin-top: 38px;
+  }
+  .screens :global(.screen) {
+    position: absolute; top: calc(var(--side-top) * var(--u)); left: calc(50% + (var(--x) - var(--side-width) / 2) * var(--u));
+    width: calc(var(--side-width) * var(--u));
+    border-radius: 10.8% / 5%; box-shadow: 0 calc(var(--side-width) * 0.04 * var(--u)) calc(var(--side-width) * 0.12 * var(--u)) var(--color-screen-shadow);
+  }
+  .screens :global(.screen img) { width: 100%; }
+  .screens :global(.screen-1) { --x: var(--form-x); }
+  .screens :global(.screen-2) { --x: var(--home-x); --side-width: var(--center-width); --side-top: 0; z-index: 1; }
+  .screens :global(.screen-3) { --x: var(--budget-x); }
+
+  .content :global(.cover) { position: relative; flex: 1 0 290px; margin: var(--spacing-16) var(--spacing-24) 0; overflow: hidden; border-radius: var(--radius-medium) var(--radius-medium) 0 0; }
+  .content :global(.cover img) { position: absolute; inset: 0; width: 100%; height: calc(100% + 12px); /* qalxanda aşağısı açılmasın */ object-fit: cover; object-position: top; }
+
+  /* Planşet, iki-iki düzülən kartlar telefondakı ölçülərdə qalır */
+  @media (min-width: 768px) and (max-width: 1199.98px) {
+    .half { --text-title: 2.125rem; --text-body-large: 1.125rem; --text-meta: 0.9375rem; --text-label: 1rem; }
+  }
+
+  @media (min-width: 768px) {
+    .featured { border-radius: var(--radius-xlarge); }
+    .featured .intro { gap: var(--spacing-24); padding: var(--spacing-48) var(--spacing-48) 0; }
+    .featured .text { gap: 14px; }
+    .featured .title { font-size: var(--text-title); }
+    .featured .button { min-height: 56px; padding-inline: 26px; }
+    .featured .screens {
+      --center-width: 244; --side-width: 200; --side-top: 60; --form-x: -184; --home-x: 0; --budget-x: 184;
+      height: calc(340 * var(--u)); margin-top: 45px;
+    }
+    .featured :global(.cover) { flex-basis: 340px; margin: 45px var(--spacing-48) 0; }
+  }
+
+  @media (min-width: 1200px) {
+    .half { border-radius: var(--radius-xlarge); }
+    .half .intro { gap: var(--spacing-24); padding: var(--spacing-48) var(--spacing-48) 0; }
+    .half .title { font: 600 var(--text-link-large)/1.1 var(--font-family); letter-spacing: -0.02em; }
+    .half .description { font: 400 var(--text-body)/1.5 var(--font-family); }
+    .half .button { min-height: 56px; padding-inline: 26px; }
+    .half .screens { --u: 1.162px; } /* 330 px, Figma-dakı şəkil yerinin hündürlüyü */
+    .half :global(.cover) { flex-basis: 330px; margin: var(--spacing-24) var(--spacing-48) 0; }
+
+    /* Böyük kart: mətn solda, şəkil sağda. Mətn böyüyüb sığmayanda şəkil aşağı keçir */
+    .featured .content { flex-direction: row; flex-wrap: wrap; min-height: 600px; }
+    .featured .intro { flex: 1 1 22rem; justify-content: space-between; padding: var(--spacing-48) 0 var(--spacing-48) var(--spacing-48); }
+    .featured .text { max-width: 23.75rem; }
+    .featured .screens {
+      --u: calc(100cqi / 1200); --center-width: 264.18; --side-width: 221.34; --side-top: 90;
+      --form-x: -245; --home-x: -3.58; --budget-x: 245;
+      flex: 0 0 auto; align-self: flex-end; width: calc(711.34 * var(--u)); height: calc(540 * var(--u));
+      margin: 0 calc(54.66 * var(--u)) 0 auto;
+    }
+    .featured :global(.cover) { flex: 0 0 55%; align-self: flex-end; height: 540px; margin: 0 var(--spacing-48) 0 0; }
+  }
+</style>

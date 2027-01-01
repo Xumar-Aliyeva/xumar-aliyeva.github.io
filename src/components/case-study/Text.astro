@@ -1,0 +1,8 @@
+---
+/** Case study mətni: məbləğlər bölünmür, proqramın azərbaycanca sözləri lang="az" alır. */
+import { textParts, type InterfaceWords } from '../../lib/text';
+
+interface Props { text: string; interfaceWords?: InterfaceWords }
+const { text, interfaceWords } = Astro.props;
+---
+{textParts(text, interfaceWords).map((part) => part.lang ? <span lang={part.lang}>{part.text}</span> : part.text)}

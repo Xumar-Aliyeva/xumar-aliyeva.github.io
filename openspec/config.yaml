@@ -1,0 +1,15 @@
+schema: spec-driven
+context: |
+  Sayt: Xumar Aliyeva, UX/UI dizaynerin şəxsi portfolio saytı. Saytın dili: ingiliscə.
+  Texnologiya: Astro, TypeScript, adi CSS, statik sayt. Animasiya və UI kitabxanası yoxdur.
+  Hosting: GitHub Pages (hələ qurulmayıb). Domen: xumaraliyeva.com (hələ alınmayıb).
+  Qaydaların mənbəyi: layihənin developer-handoff sənədi (T, A, C, D nömrələri). Görünüş: Figma, Hi-fi səhifəsi.
+  Repository public olacaq: bu qovluğa şəxsi məlumat və daxili link yazılmır.
+rules:
+  proposal:
+    - Nəyin daxil olmadığını yaz.
+  specs:
+    - Telefon, klaviatura, tema, 200% mətn, reduced motion və JS-siz halları aid olduqda əhatə et.
+    - Developer sənədindəki rəqəmi köçürmə, qaydanın nömrəsini yaz.
+  tasks:
+    - Hər task-da necə yoxlanacağını yaz.

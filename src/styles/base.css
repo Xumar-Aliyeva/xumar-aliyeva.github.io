@@ -1,0 +1,76 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--color-background-page);
+  /* Lövbər və fokus sabit menyunun altında qalmasın: menyunun yuxarı boşluğu + hündürlüyü + ehtiyat */
+  scroll-padding-top: calc(var(--menu-top) + 4rem);
+  --page-margin: var(--spacing-8);
+  --menu-top: var(--spacing-8);
+}
+
+body { margin: 0; font: 400 var(--text-body)/1.5 var(--font-family); }
+:root, [data-theme] { color: var(--color-text-primary); }
+
+h1, h2, h3, p, figure { margin: 0; }
+img, svg, video { display: block; max-width: 100%; }
+img, video { height: auto; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--color-border-focus); outline-offset: 3px; }
+main:focus { outline: none; }
+
+/* Menyu və əsas hissə eyni yerdən başlayır: menyu səmanın üstündə üzür */
+.page { display: grid; grid-template-columns: minmax(0, 1fr); }
+.page > header { grid-area: 1 / 1 / span 2 / 1; }
+.page > main { grid-area: 1 / 1; }
+.page > footer { grid-area: 2 / 1; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Dar telefonda menyu iki sətirdir */
+@media (max-width: 359px) {
+  html { scroll-padding-top: calc(var(--menu-top) + 7rem); }
+}
+@media (min-width: 768px) {
+  html {
+    --page-margin: var(--spacing-16);
+    --menu-top: var(--spacing-16);
+    scroll-padding-top: calc(var(--menu-top) + 4.5rem);
+  }
+}
+@media (max-height: 499px) {
+  html { scroll-padding-top: var(--spacing-16); }
+}
+
+/* Səmanın gradient-i də yumşaq dəyişsin deyə rəngləri qeydə alınır */
+@property --sky-top { syntax: "<color>"; inherits: false; initial-value: transparent; }
+@property --sky-bottom { syntax: "<color>"; inherits: false; initial-value: transparent; }
+@property --deep { syntax: "<color>"; inherits: true; initial-value: transparent; }
+.sky-colours {
+  --sky-top: var(--color-background-sky-top); --sky-bottom: var(--color-background-sky-bottom);
+  background: linear-gradient(var(--sky-top), var(--sky-bottom));
+}
+
+/* Rejim dəyişəndə rənglər 0,4 s ərzində keçir. Class-ı açar qoyur və götürür.
+   color yalnız onu özü təyin edən elementlərdədir: qalanları miras alır, yoxsa rəng gecikə-gecikə çatır */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-changing, .theme-changing *, .theme-changing *::before, .theme-changing *::after {
+    transition: background-color var(--duration-theme) ease-in-out, border-color var(--duration-theme) ease-in-out,
+      fill var(--duration-theme) ease-in-out, stroke var(--duration-theme) ease-in-out, box-shadow var(--duration-theme) ease-in-out !important;
+  }
+  .theme-changing, .theme-changing .button, .theme-changing .switch label {
+    transition: color var(--duration-theme) ease-in-out, background-color var(--duration-theme) ease-in-out !important;
+  }
+  .theme-changing .sky-colours {
+    transition: --sky-top var(--duration-theme) ease-in-out, --sky-bottom var(--duration-theme) ease-in-out !important;
+  }
+  .theme-changing .contact { transition: --deep var(--duration-theme) ease-in-out !important; }
+  .theme-changing .contact ul { transition: none !important; } /* rəngi yuxarıdan hazır gəlir */
+}

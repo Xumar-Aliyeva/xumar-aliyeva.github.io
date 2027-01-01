@@ -1,0 +1,159 @@
+---
+/** Case study şəkli: rəngli panel və izah.
+    screens: ekranlar yan-yana, telefonda yana sürüşür (kəsilmiş variantı olanlar alt-alta durur).
+    cards, logos, diagram (Figure 4) və design system (Figure 11) ayrıca düzülür. */
+import type { CaseFigure } from '../../content.config';
+import { getSite } from '../../lib/site';
+import type { InterfaceWords } from '../../lib/text';
+import DesignSystem from './DesignSystem.astro';
+import LimitDiagram from './LimitDiagram.astro';
+import Screen from './Screen.astro';
+import Text from './Text.astro';
+
+interface Props { figure: CaseFigure; eager?: boolean; interfaceWords?: InterfaceWords }
+const { figure, eager = false, interfaceWords } = Astro.props;
+const { images } = figure;
+const { designSystemToggle } = await getSite();
+
+const kind = figure.diagram ? 'diagram' : figure.palette ? 'system' : figure.layout;
+const stacked = images.every((image) => image.mobileSrc);
+const scrolls = kind === 'screens' && images.length > 1 && !stacked;
+const phoneWide = 'calc(100vw - 80px)';
+const sizes = {
+  screens: images.length === 3 ? '(min-width: 1200px) 280px, (min-width: 1032px) 280px, (min-width: 768px) calc((100vw - 192px) / 3), 230px'
+    : images.length === 4 ? '(min-width: 1200px) 244px, (min-width: 768px) 232px, 230px'
+    : '(min-width: 1200px) 280px, (min-width: 768px) 264px, 230px',
+  cards: `(min-width: 1200px) 352px, (min-width: 768px) calc((100vw - 168px) * 0.587), ${phoneWide}`,
+  diagram: '(min-width: 1200px) 290px, (min-width: 768px) 224px, 230px',
+  logos: '(min-width: 1200px) 344px, (min-width: 768px) 300px, calc((100vw - 96px) / 2)',
+  system: '',
+}[kind];
+const contentId = `${figure.id}-content`;
+---
+<figure id={figure.id} class={kind}>
+  {kind === 'system' && (
+    <button type="button" class="toggle text-menu" aria-expanded="false" aria-controls={contentId} data-show={designSystemToggle.show} data-hide={designSystemToggle.hide}>{designSystemToggle.show}</button>
+  )}
+  <div class:list={['panel', { scrolls }]} id={contentId} {...(scrolls && { tabindex: 0, role: 'group', 'aria-label': figure.title })}>
+    {kind === 'system' && <DesignSystem figure={figure} />}
+    {figure.diagram && <LimitDiagram cards={figure.diagram} />}
+    {kind !== 'system' && (
+      <ul role="list" class:list={['items', `count-${images.length}`, { stacked }]}>
+        {images.map((image) => (
+          <li class:list={{ small: kind === 'logos' && image.width < 400 }}>
+            <Screen
+              image={image} sizes={kind === 'logos' && image.width < 400 ? '(min-width: 768px) 144px, 96px' : sizes} mobileSizes={phoneWide}
+              shadow={kind === 'screens' || kind === 'diagram'} eager={eager} interfaceWords={interfaceWords}
+            />
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+  <figcaption>
+    <p class="text-label"><Text text={figure.title} interfaceWords={interfaceWords} /></p>
+    {figure.text.map((text) => <p class="text-meta"><Text text={text} interfaceWords={interfaceWords} /></p>)}
+  </figcaption>
+</figure>
+
+<script>
+  // Sıra yalnız sürüşəndə klaviatura ilə seçilir. JavaScript işləməsə, həmişə seçilir.
+  const resized = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      if (target.scrollWidth > target.clientWidth + 1) target.setAttribute('tabindex', '0');
+      else target.removeAttribute('tabindex');
+    }
+  });
+  document.querySelectorAll('.panel.scrolls').forEach((panel) => resized.observe(panel));
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.toggle')) {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = (open ? button.dataset.hide : button.dataset.show) ?? '';
+    });
+  }
+</script>
+
+<style>
+  figure { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-16); min-width: 0; }
+  figcaption { display: grid; gap: var(--spacing-8); max-width: 47.5rem; overflow-wrap: anywhere; }
+  .panel { width: 100%; padding: var(--spacing-24) var(--spacing-20); border-radius: var(--radius-large); background: var(--case-color); }
+  .items { display: grid; gap: var(--spacing-24); margin: 0; padding: 0; list-style: none; }
+  li { display: grid; align-content: start; gap: var(--spacing-16); min-width: 0; }
+
+  .toggle { display: none; }
+
+  @media (max-width: 767.98px) {
+    .scrolls { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--spacing-20); scrollbar-width: thin; }
+    .scrolls .items { grid-auto-flow: column; grid-auto-columns: min(230px, 78vw - 60px); gap: var(--spacing-16); width: max-content; }
+    .scrolls li { scroll-snap-align: start; }
+
+    .diagram .panel { display: grid; gap: var(--spacing-24); }
+    .diagram li > :global(picture) { max-width: 230px; }
+
+    .logos .items { display: flex; flex-wrap: wrap; gap: var(--spacing-24) var(--spacing-16); }
+    .logos li { flex: 0 0 calc(50% - 8px); gap: var(--spacing-12); }
+    .logos .small { flex: none; width: 96px; }
+
+    /* Figure 11: izah, düymə, panel. Bağlı hal yalnız JavaScript işləyəndə var */
+    .system figcaption { order: -1; }
+    @media (scripting: enabled) {
+      .toggle {
+        display: block; min-height: 48px; padding: var(--spacing-8) var(--spacing-20); border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-full); background: none; color: inherit; cursor: pointer;
+      }
+      .toggle:active { background: var(--color-action-secondary-pressed); }
+      .toggle[aria-expanded="false"] + .panel { display: none; }
+    }
+  }
+  @media (max-width: 767.98px) and (hover: hover) {
+    .toggle:hover:not(:active) { background: var(--color-action-secondary-hover); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .toggle { transition: background-color var(--duration-hover) ease-out; }
+    .toggle:active { transition-duration: var(--duration-press); }
+  }
+
+  @media (min-width: 768px) {
+    figure { gap: var(--spacing-20); }
+    .panel { padding: var(--spacing-32); }
+    .screens .items { grid-template-columns: repeat(var(--count, 3), minmax(0, var(--screen, 280px))); justify-content: center; }
+    .count-1 { --count: 1; }
+    .count-2 { --count: 2; }
+    .count-4 { --count: 4; }
+
+    .cards li { grid-template-columns: minmax(0, 352fr) minmax(0, 248fr); align-items: center; gap: var(--spacing-24); }
+
+    .diagram .panel { display: grid; grid-template-columns: minmax(0, 1fr) 224px; align-items: center; gap: var(--spacing-24); }
+
+    .logos .items { display: flex; flex-wrap: wrap; align-items: flex-end; max-width: 712px; } /* iki loqo, altında ikonlar */
+    .logos li { flex: 0 1 calc(50% - 12px); gap: var(--spacing-12); max-width: 344px; }
+    .logos .small { flex: none; width: 144px; }
+  }
+  @media (min-width: 768px) and (max-width: 1199.98px) {
+    .screens .count-2 { --screen: 264px; gap: var(--spacing-48); }
+    /* Dörd ekran sığmır: sıra yana sürüşür */
+    .scrolls:has(.count-4) { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--spacing-32); scrollbar-width: thin; }
+    .screens .count-4 { width: max-content; grid-template-columns: repeat(4, 232px); }
+    .screens .count-4 li { scroll-snap-align: start; }
+  }
+  @media (min-width: 1200px) {
+    .panel { padding: var(--spacing-64) var(--spacing-64) var(--spacing-48); }
+    .screens .items { gap: var(--spacing-64); }
+    .screens .count-2 { gap: var(--spacing-120); }
+    .screens .count-4 { --screen: 244px; gap: var(--spacing-32); }
+
+    .cards .panel, .system .panel { padding-inline: var(--spacing-48); }
+    .cards .items { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+    .cards li { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-16); }
+
+    .diagram .panel { grid-template-columns: minmax(0, 660px) 290px; gap: var(--spacing-48); }
+
+    .logos .items { flex-wrap: nowrap; max-width: none; gap: var(--spacing-32); }
+    .logos li { flex: 0 1 344px; }
+  }
+  @media (forced-colors: active) {
+    .panel { border: 1px solid; }
+  }
+</style>
