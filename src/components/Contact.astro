@@ -2,6 +2,7 @@
 /** Say hello: hər səhifənin sonunda eynidir. Yuxarıda səma və dəniz, aşağıda su dərinləşir, linklər oradadır.
     404-də günəş yoxdur: girişdə artıq biri var (D-12). */
 import ArrowIcon from '../assets/svg/icon-arrow.svg';
+import { anchor } from '../lib/anchor';
 import { isExternal, newTab } from '../lib/new-tab';
 import { getSite } from '../lib/site';
 import Seascape from './Seascape.astro';
@@ -18,7 +19,7 @@ const { contact, newTab: newTabText } = await getSite();
   <ul role="list">
     {contact.links.map((link) => (
       <li>
-        <a href={link.url} {...newTab(link.url)}>
+        <a href={link.url} {...newTab(link.url)} data-goatcounter-click={`click-${anchor(link.label)}`} data-goatcounter-title={link.label}>
           <span class="words">
             <span class="label text-link-large">{link.label}{isExternal(link.url) && <span class="visually-hidden"> ({newTabText})</span>}</span>
             {link.note && (

@@ -11,7 +11,7 @@ import { sitePath } from '../lib/url';
 
 interface Props { title: string; description?: string; noindex?: boolean; contactSun?: boolean }
 const { title, description, noindex = false, contactSun = true } = Astro.props;
-const { seo, skipLink } = await getSite();
+const { analytics, seo, skipLink } = await getSite();
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(sitePath(seo.ogImage.src), Astro.site);
 ---
@@ -53,5 +53,7 @@ const ogImage = new URL(sitePath(seo.ogImage.src), Astro.site);
       <main id="main" tabindex="-1"><slot /></main>
       <Contact sun={contactSun} />
     </div>
+    {/* Cookie yoxdur. Skript saytın özündədir (public/count.js, ISC), localhost sayılmır */}
+    {analytics && <script is:inline async data-goatcounter={analytics} src={sitePath('count.js')}></script>}
   </body>
 </html>

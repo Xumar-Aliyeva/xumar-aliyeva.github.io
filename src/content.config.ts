@@ -24,6 +24,7 @@ const site = defineCollection({
     notFound: z.object({ title: z.string(), text: z.string(), button: z.string(), buttonUrl: z.string() }),
     contact: z.object({ heading: z.string(), links: z.array(link) }),
     motion: z.object({ pause: z.string(), play: z.string() }),
+    analytics: z.url().optional(),
     onThisPage: z.string(),
     newTab: z.string(),
     designSystemToggle: z.object({ show: z.string(), hide: z.string() }),

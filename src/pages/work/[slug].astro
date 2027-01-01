@@ -28,7 +28,7 @@ const links = project.sections.flatMap(({ link }) => link ? [{ label: link, id: 
       <div class="about">
         <p class="text-label">{project.byline}</p>
         <p class="text-body-large"><Text text={project.intro} interfaceWords={interfaceWords} /></p>
-        {project.prototype && <p class="prototype"><Button href={project.prototype.url}>{project.prototype.label}<ArrowIcon width="20" height="20" /></Button></p>}
+        {project.prototype && <p class="prototype"><Button href={project.prototype.url} count={`click-prototype-${Astro.params.slug}`}>{project.prototype.label}<ArrowIcon width="20" height="20" /></Button></p>}
       </div>
       {links.length > 0 && (
         <nav class="contents" aria-labelledby="contents-title">

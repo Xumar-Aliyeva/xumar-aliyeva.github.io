@@ -2,11 +2,11 @@
 import { isExternal, newTab } from '../lib/new-tab';
 import { getSite } from '../lib/site';
 
-interface Props { href: string }
-const { href } = Astro.props;
+interface Props { href: string; count?: string } // count: kliklərin sayğacdakı adı
+const { href, count } = Astro.props;
 const { newTab: newTabText } = await getSite();
 ---
-<a class="button text-label" href={href} {...newTab(href)}><slot />{isExternal(href) && <span class="visually-hidden">({newTabText})</span>}</a>
+<a class="button text-label" href={href} {...newTab(href)} data-goatcounter-click={count} data-goatcounter-title={count}><slot />{isExternal(href) && <span class="visually-hidden">({newTabText})</span>}</a>
 
 <style>
   .button {

@@ -21,6 +21,11 @@ Menyu, ana səhifə, About, 404 və Say hello mətnləri `src/content/site.yaml`
 Müddətlər `src/styles/tokens.css` faylının sonundadır (`--duration-…`). Cihazda «hərəkəti azalt» seçilibsə, heç nə tərpənmir.
 Səmadakı mənzərə: `src/lib/sea.ts` (buludlar, ulduzlar, dalğanın hündürlüyü `WAVE_HEIGHT`), `src/lib/sun.ts` (günəş), `src/lib/moon.ts` (ay; səthinin şəkli `src/assets/images/moon.webp`, foto deyil, sayt üçün kodla yaradılıb) və `src/lib/sea-shader.ts` (suyun rəngi, köpük). Dəniz yalnız ana səhifədə hərəkət edir, dayandırma düyməsi var.
 
+## Ziyarətlərin sayı
+Statistika https://xumar.goatcounter.com ünvanındadır (giriş parolladır). Səhifələr və LinkedIn, Behance, Email, prototype klikləri (`click-…`) sayılır. Cookie yoxdur, şəxsi məlumat saxlanmır. Söndürmək üçün `src/content/site.yaml`-dəki `analytics` sətrini silin. Skript: `public/count.js` (GoatCounter, ISC lisenziyası), dəyişdirilmir.
+
+Öz girişləriniz sayılmasın deyə hər cihazda bir dəfə saytı `#toggle-goatcounter` ilə açın.
+
 ## Kompüterdə açmaq
 Node.js lazımdır (versiyası `.nvmrc` faylındadır).
 
