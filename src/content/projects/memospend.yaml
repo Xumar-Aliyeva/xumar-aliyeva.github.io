@@ -19,7 +19,7 @@ interfaceWords:
   lang: az
   words: [Dünən, Daha biri, Boş ver, Xərc olmayıb, Əlavə et, Sil]
 byline: Designed by Xumar Aliyeva, UX/UI designer
-intro: 'MemoSpend is a mobile app I designed for logging everyday expenses and keeping an eye on a monthly limit. It’s a self-initiated learning project: the outcome is a design and a clickable prototype, and the app hasn’t been released.'
+intro: 'MemoSpend is a mobile app I designed for people who log expenses days later and want to keep an eye on a monthly limit. It’s a self-initiated learning project: the outcome is a design and a clickable prototype, and the app hasn’t been released.'
 prototype:
   label: Try the prototype
   url: https://memospend-prototip.netlify.app/

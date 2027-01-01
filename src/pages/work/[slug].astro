@@ -9,6 +9,7 @@ import Figure from '../../components/case-study/Figure.astro';
 import Intro from '../../components/Intro.astro';
 import Sky from '../../components/Sky.astro';
 import Text from '../../components/case-study/Text.astro';
+import { anchor } from '../../lib/anchor';
 import { getSite } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -18,7 +19,6 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { interfaceWords } = project;
 const { onThisPage } = await getSite();
-const anchor = (text: string) => text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-');
 const links = project.sections.flatMap(({ link }) => link ? [{ label: link, id: anchor(link) }] : []);
 ---
 <BaseLayout title={project.seo.title} description={project.seo.description}>

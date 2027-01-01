@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { anchor } from './lib/anchor';
 
 const link = z.object({ label: z.string(), url: z.string(), note: z.string().optional(), copied: z.string().optional() });
 const pageSeo = z.object({ title: z.string(), description: z.string() });
@@ -119,7 +120,17 @@ const projects = defineCollection({
       list: z.array(z.string()).optional(),
       after: z.array(z.string()).optional(),
       figures: z.array(figure).default([]),
-    })),
+    })).superRefine((sections, context) => {
+      // Eyni ünvanlı iki linkin biri səhv yerə aparardı, ona görə yığılma burada dayandırılır
+      const used = new Map(['main', 'contact', ...sections.flatMap(({ figures }) => figures.map(({ id }) => id))].map((id) => [id, id]));
+      for (const { link } of sections) {
+        if (link === undefined) continue;
+        const id = anchor(link), other = used.get(id);
+        if (!id) context.addIssue({ code: 'custom', message: `link boşdur: «${link}». Hərf və ya rəqəm yazın` });
+        else if (other) context.addIssue({ code: 'custom', message: `«${link}» və «${other}» linklərinin ünvanı eynidir (#${id}). Birinin adını dəyişin` });
+        else used.set(id, link);
+      }
+    }),
   }),
 });
 
