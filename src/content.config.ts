@@ -23,6 +23,7 @@ const site = defineCollection({
     notFound: z.object({ title: z.string(), text: z.string(), button: z.string(), buttonUrl: z.string() }),
     contact: z.object({ heading: z.string(), links: z.array(link) }),
     motion: z.object({ pause: z.string(), play: z.string() }),
+    onThisPage: z.string(),
     designSystemToggle: z.object({ show: z.string(), hide: z.string() }),
     seo: z.object({
       home: pageSeo,
@@ -113,6 +114,7 @@ const projects = defineCollection({
     facts: z.array(z.string().regex(/^[^:]+: /, '«Role: …» formasında yazın')),
     sections: z.array(z.object({
       heading: z.string(),
+      link: z.string().optional(), // səhifənin əvvəlindəki «On this page» siyahısında qısa ad
       paragraphs: z.array(z.string()),
       list: z.array(z.string()).optional(),
       after: z.array(z.string()).optional(),

@@ -55,12 +55,14 @@ facts:
 - 'Seen in testing: 11 of 12 people set a limit without help, and all 12 found where their money went'
 sections:
 - heading: Where it started
+  link: Where it started
   paragraphs:
   - 'The key finding came from one interview: the person logged expenses in the evening or a few days later, sometimes two or three days at once, and once dropped the app entirely before starting again. One interview is a serious limitation, so I checked it against academic papers and App Store reviews, and later in a usability test.'
   - I also went through Money Manager, Spendee and Wallet myself. One of them added a ₼1,200 overall limit and a ₼400 groceries limit together and showed ₼1,600.
   - 'My targets: log an expense in 15 seconds, set a limit without help, and answer “where did my money go?” within 30 seconds.'
   figures: []
 - heading: I built the home screen twice
+  link: Design decisions
   paragraphs:
   - 'In the first wireframe, the same bar meant “share of total spending” on Home and “how much of the limit is spent” on Budget: Groceries showed 33% in one place and 36% in the other.'
   - Instead of adding another marker, I changed what Home is for. It now answers “how much is left?” and “what did I log recently?”, and the category breakdown moved to Statistics.
@@ -68,7 +70,6 @@ sections:
   - id: figure-2
     title: Figure 2
     text:
-    - 'The same bar showed two different percentages on two screens. Now the bar has one meaning only: how much of the limit is spent.'
     - 'First screen: the original wireframe was later updated, so it is reconstructed with the same structure. Both percentages use the same month: ₼145.80 / ₼446.00 and ₼145.80 / ₼400.'
     images:
     - src: images/memospend/fig02-before-home.webp
@@ -165,8 +166,7 @@ sections:
   - id: figure-5
     layout: cards
     title: Figure 5
-    text:
-    - 'At 80% the bar turns amber; over the limit it says “over the limit” with a ⚠. Colour never works alone: the icon and the text say the same thing.'
+    text: []
     images:
     - src: images/memospend/fig05-within-limit.webp
       width: 1056
@@ -193,14 +193,13 @@ sections:
   figures:
   - id: figure-6
     title: Figure 6
-    text:
-    - A day marked “No expenses” leaves the list, and the app doesn’t ask about it again.
+    text: []
     images:
     - src: images/memospend/fig06-card.webp
       width: 840
       height: 1826
       label: 1. Card
-      caption: Shows only when the app is opened. No push notification; “Dismiss” (Boş ver) closes the card.
+      caption: “Dismiss” (Boş ver) closes the card.
       alt: 'Home with a reminder card: no expenses logged on 4 of the last 7 days. Buttons: Dismiss and Add.'
     - src: images/memospend/fig06-empty-days.webp
       width: 840
@@ -221,8 +220,7 @@ sections:
   figures:
   - id: figure-7
     title: Figure 7
-    text:
-    - No extra question for a step that’s easy to reverse. Confirmation stays only where more can be lost.
+    text: []
     images:
     - src: images/memospend/fig07-swipe-left.webp
       width: 732
@@ -255,8 +253,7 @@ sections:
   figures:
   - id: figure-8
     title: Figure 8
-    text:
-    - Categories are sorted by amount. Each row has the amount, the percentage and a thin one-colour bar.
+    text: []
     images:
     - src: images/memospend/fig08-statistics.webp
       width: 840
@@ -271,6 +268,7 @@ sections:
       caption: The Groceries limit, the month’s spending and a list by day.
       alt: 'Groceries screen: 145.80 of 400 manat spent, with two expenses, on 30 and 25 October.'
 - heading: What the test showed
+  link: What the test showed
   paragraphs:
   - 'Unmoderated test in Maze, on phones, with 12 people:'
   figures: []
@@ -282,6 +280,7 @@ sections:
   after:
   - Maze’s task panel covered the “+” button and the tab bar on phones. I published the test without checking it on a phone, so the two speed targets were neither confirmed nor ruled out. Entering the amount was also simulated, so real typing speed still needs a separate test.
 - heading: What I changed, and what I haven’t
+  link: What I changed
   paragraphs:
   - The reminder card matched the screen background and was easy to miss. It’s now a white card with a filled “Add” button, to be tested in the next round.
   - In the forgotten days list, a few people tapped the wrong row. This test couldn’t tell whether the rows looked too alike or some were inactive in the prototype, so I’ll make every row work and test again before picking one of two variants.
@@ -310,8 +309,7 @@ sections:
       mobileHeight: 312
   - id: figure-10
     title: 'Figure 10. Forgotten days list: first I’ll check the cause'
-    text:
-    - This test couldn’t tell why people tapped the wrong row. First I’ll make every row work and test the same list again.
+    text: []
     images:
     - src: images/memospend/fig10-current.webp
       width: 840
@@ -332,6 +330,7 @@ sections:
       caption: A plus a lighter “No expenses” text button, so “Add” stands out.
       alt: The list with larger dates. No expenses is plain text, and only Add is a filled button.
 - heading: Visual system
+  link: Visual system
   paragraphs:
   - Colour, sizing and type are tokens in Figma Variables, in three layers. Text pairs were checked for contrast, for example secondary text on white at 5.6:1.
   # four times düzdür: v1 → v2 → v3 → v3.1 → v4, yəni dörd dəyişiklik. Figure 12-də v2 və v3.1 göstərilmir
@@ -371,7 +370,7 @@ sections:
   - id: figure-11
     title: Figure 11. Design system
     text:
-    - 'Colour, sizing and type are Figma Variables in three layers: palette, semantic, component. Change one token and all 76 screens update.'
+    - 'Three layers: palette, semantic, component.'
     images:
     - src: images/memospend/fig11-components.webp
       width: 1083
@@ -449,6 +448,7 @@ sections:
       caption: Accent only on the budget card and primary buttons. Not yet tested with users.
       alt: 'Home in version 4: pale background, dark green budget card and dark green Add button.'
 - heading: What I’d do differently
+  link: What I’d do differently
   paragraphs:
   - Test the Maze link on my own phone before publishing. Try colour on one or two screens before changing the whole system. Run more interviews before testing.
   - 'Note: I used an AI assistant for research drafts, the heuristic review, documentation and repetitive Figma work. I chose the problem, made the decisions, ran the test and checked the results myself.'

@@ -9,6 +9,7 @@ import Figure from '../../components/case-study/Figure.astro';
 import Intro from '../../components/Intro.astro';
 import Sky from '../../components/Sky.astro';
 import Text from '../../components/case-study/Text.astro';
+import { getSite } from '../../lib/site';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -16,6 +17,9 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const { interfaceWords } = project;
+const { onThisPage } = await getSite();
+const anchor = (text: string) => text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-');
+const links = project.sections.flatMap(({ link }) => link ? [{ label: link, id: anchor(link) }] : []);
 ---
 <BaseLayout title={project.seo.title} description={project.seo.description}>
   <Sky view="project"><Intro title={project.title} long /></Sky>
@@ -26,6 +30,12 @@ const { interfaceWords } = project;
         <p class="text-body-large"><Text text={project.intro} interfaceWords={interfaceWords} /></p>
         {project.prototype && <p class="prototype"><Button href={project.prototype.url}>{project.prototype.label}<ArrowIcon width="20" height="20" /></Button></p>}
       </div>
+      {links.length > 0 && (
+        <nav class="contents" aria-labelledby="contents-title">
+          <p id="contents-title" class="text-label">{onThisPage}</p>
+          <ul role="list">{links.map(({ label, id }) => <li><a class="text-menu" href={`#${id}`}>{label}</a></li>)}</ul>
+        </nav>
+      )}
       {project.coreScreens && <div class="core"><Figure figure={project.coreScreens} interfaceWords={interfaceWords} eager /></div>}
       {project.note && <p class="note text-meta">{project.note}</p>}
       <ul role="list" class="facts text-body">
@@ -36,7 +46,7 @@ const { interfaceWords } = project;
       </ul>
     </div>
     {project.sections.map((section) => (
-      <section>
+      <section id={section.link && anchor(section.link)}>
         <div class="words text-body">
           <h2 class="text-section-title">{section.heading}</h2>
           {section.paragraphs.map((text) => <p><Text text={text} interfaceWords={interfaceWords} /></p>)}
@@ -55,10 +65,14 @@ const { interfaceWords } = project;
   .about { display: grid; gap: var(--spacing-16); }
   .prototype { margin-block: var(--spacing-8); }
   .prototype :global(path) { stroke-width: 3.6; } /* 20 px ölçüdə 2 px xətt */
+  .contents { display: grid; gap: var(--spacing-8); margin-bottom: var(--spacing-8); }
+  .contents ul { display: flex; flex-wrap: wrap; gap: var(--spacing-8); margin: 0; padding: 0; list-style: none; }
+  .contents a { display: flex; align-items: center; min-height: 48px; padding-inline: var(--spacing-16); border: 1px solid var(--color-border-strong); border-radius: var(--radius-full); text-decoration: none; }
+  @media (hover: hover) { .contents a:hover { text-decoration: underline; text-underline-position: from-font; } }
   .facts { display: grid; align-content: start; gap: var(--spacing-20); margin: var(--spacing-16) 0 0; padding: 0; list-style: none; }
   strong { font-weight: 600; }
 
-  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-32); }
+  section { scroll-margin-top: var(--spacing-24); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-32); }
   .words { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-16); }
   .words, .note { max-width: 47.5rem; }
   .words ul { margin: 0; padding-left: 1.5em; }
@@ -77,9 +91,10 @@ const { interfaceWords } = project;
   @media (min-width: 1200px) {
     article { gap: var(--spacing-120); padding-block: var(--spacing-48) var(--spacing-120); }
     /* HTML sırası dəyişmir: ekran oxuyucu əvvəl təsviri, sonra ekranları, sonra rolu oxuyur */
-    .opening { grid-template: "about facts" auto "core core" auto "note note" auto / minmax(0, 640px) minmax(0, 440px); justify-content: space-between; }
+    .opening { grid-template: "about facts" auto "contents contents" auto "core core" auto "note note" auto / minmax(0, 640px) minmax(0, 440px); justify-content: space-between; }
     .about { grid-area: about; }
-    .core { grid-area: core; margin-top: var(--spacing-24); }
+    .contents { grid-area: contents; margin-top: var(--spacing-24); }
+    .core { grid-area: core; margin-top: var(--spacing-8); }
     .note { grid-area: note; }
     .facts { grid-area: facts; margin: 0; }
   }

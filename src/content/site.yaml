@@ -45,6 +45,7 @@ contact:
 motion:
   pause: Pause sea animation
   play: Play sea animation
+onThisPage: On this page
 designSystemToggle:
   show: Show design system
   hide: Hide design system

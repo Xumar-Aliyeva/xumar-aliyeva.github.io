@@ -10,7 +10,7 @@ Menyu, ana səhifə, About, 404 və Say hello mətnləri `src/content/site.yaml`
 2. `src/content/projects/memospend.yaml` faylının nüsxəsini yaradın, adını dəyişin (məsələn `yeni-layihe.yaml`) və mətnləri yazın.
 3. **`slug` sətrini mütləq dəyişin.** O, səhifənin ünvanıdır (`/work/SLUG/`) və hər layihədə fərqli olmalıdır: kiçik ingilis hərfləri, rəqəm və tire, məsələn `yeni-layihe`. İki layihədə eyni `slug` olsa, sayt yığılmır və hansı fayllarda olduğunu deyir.
 4. `order` sıranı göstərir: 1 olan layihə böyük kartdadır.
-5. `sections` case study-nin bölmələridir. Hər bölmədə mətn və şəkillər var. Səhifə bu fayldan özü yaranır.
+5. `sections` case study-nin bölmələridir. Hər bölmədə mətn və şəkillər var. Bölməyə `link: Qısa ad` yazsanız, səhifənin əvvəlindəki «On this page» siyahısına düşür. Səhifə bu fayldan özü yaranır.
 
 Şəkil növləri (`layout`): `screens` telefon ekranları, `cards` enli kartlar, `logos` loqo və ikonlar. Telefon ekranını 840 px enində qoyun, sayt kiçik ölçülərini özü hazırlayır.
 
