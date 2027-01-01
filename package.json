@@ -18,6 +18,6 @@
     "@astrojs/check": "0.9.12",
     "@fission-ai/openspec": "2.5.0",
     "axe-core": "4.14.1",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   }
 }
