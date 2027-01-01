@@ -25,6 +25,7 @@ const site = defineCollection({
     contact: z.object({ heading: z.string(), links: z.array(link) }),
     motion: z.object({ pause: z.string(), play: z.string() }),
     onThisPage: z.string(),
+    newTab: z.string(),
     designSystemToggle: z.object({ show: z.string(), hide: z.string() }),
     seo: z.object({
       home: pageSeo,

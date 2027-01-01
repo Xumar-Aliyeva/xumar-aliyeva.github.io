@@ -1,8 +1,12 @@
 ---
+import { isExternal, newTab } from '../lib/new-tab';
+import { getSite } from '../lib/site';
+
 interface Props { href: string }
 const { href } = Astro.props;
+const { newTab: newTabText } = await getSite();
 ---
-<a class="button text-label" href={href}><slot /></a>
+<a class="button text-label" href={href} {...newTab(href)}><slot />{isExternal(href) && <span class="visually-hidden">({newTabText})</span>}</a>
 
 <style>
   .button {

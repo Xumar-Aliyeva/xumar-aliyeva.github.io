@@ -2,12 +2,13 @@
 /** Say hello: hər səhifənin sonunda eynidir. Yuxarıda səma və dəniz, aşağıda su dərinləşir, linklər oradadır.
     404-də günəş yoxdur: girişdə artıq biri var (D-12). */
 import ArrowIcon from '../assets/svg/icon-arrow.svg';
+import { isExternal, newTab } from '../lib/new-tab';
 import { getSite } from '../lib/site';
 import Seascape from './Seascape.astro';
 
 interface Props { sun?: boolean }
 const { sun = true } = Astro.props;
-const { contact } = await getSite();
+const { contact, newTab: newTabText } = await getSite();
 ---
 <footer class="contact" id="contact" aria-labelledby="contact-title">
   <div class:list={['top', 'sky-colours', { sunless: !sun }]}>
@@ -17,9 +18,9 @@ const { contact } = await getSite();
   <ul role="list">
     {contact.links.map((link) => (
       <li>
-        <a href={link.url}>
+        <a href={link.url} {...newTab(link.url)}>
           <span class="words">
-            <span class="label text-link-large">{link.label}</span>
+            <span class="label text-link-large">{link.label}{isExternal(link.url) && <span class="visually-hidden"> ({newTabText})</span>}</span>
             {link.note && (
               <span class="note"><span>{link.note}</span>{link.copied && <span class="copied" aria-hidden="true">{link.copied}</span>}</span>
             )}
