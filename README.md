@@ -39,6 +39,6 @@ Sayt GitHub Pages-dədir. `main` branch-ına düşən hər dəyişiklik özü yo
 
 Mətni GitHub-da dəyişmək: faylı açın (məsələn `src/content/site.yaml`), karandaş işarəsinə basın, mətni dəyişin, **Commit changes** basın. Bir neçə dəqiqəyə sayt yenilənir.
 
-Repository-nin adı `İSTİFADƏÇİ.github.io` olmalıdır. Öz domeni qoşulanda `deploy.yml`-dəki `SITE_URL` silinir.
+Repository-nin adı `İSTİFADƏÇİ.github.io` olmalıdır. Öz domeni qoşulanda `astro.config.mjs`-dəki `site` sətri dəyişir.
 
 Mətnlər, dizayn və şəkillər Xumar Aliyeva-ya məxsusdur, icazəsiz istifadə olunmur.

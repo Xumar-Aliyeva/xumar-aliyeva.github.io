@@ -20,6 +20,9 @@ interfaceWords:
   words: [Dünən, Daha biri, Boş ver, Xərc olmayıb, Əlavə et, Sil]
 byline: Designed by Xumar Aliyeva, UX/UI designer
 intro: 'MemoSpend is a mobile app I designed for logging everyday expenses and keeping an eye on a monthly limit. It’s a self-initiated learning project: the outcome is a design and a clickable prototype, and the app hasn’t been released.'
+prototype:
+  label: Try the prototype
+  url: https://memospend-prototip.netlify.app/
 coreScreens:
   id: figure-1
   title: Figure 1. Three core screens
@@ -49,6 +52,7 @@ facts:
 - 'Role: sole designer (research, structure, wireframes, visual design, design system, prototype, testing)'
 - 'Timeline: 4 weeks, October–November 2026'
 - 'Platform: iOS, with Android variants'
+- 'Seen in testing: 11 of 12 people set a limit without help, and all 12 found where their money went'
 sections:
 - heading: Where it started
   paragraphs:

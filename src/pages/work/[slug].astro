@@ -2,7 +2,9 @@
 /** Case study səhifəsi: src/content/projects/ içindəki hər fayldan biri yaranır. */
 import { getCollection } from 'astro:content';
 import '../../styles/fonts-inter.css';
+import ArrowIcon from '../../assets/svg/icon-arrow.svg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
 import Figure from '../../components/case-study/Figure.astro';
 import Intro from '../../components/Intro.astro';
 import Sky from '../../components/Sky.astro';
@@ -22,6 +24,7 @@ const { interfaceWords } = project;
       <div class="about">
         <p class="text-label">{project.byline}</p>
         <p class="text-body-large"><Text text={project.intro} interfaceWords={interfaceWords} /></p>
+        {project.prototype && <p class="prototype"><Button href={project.prototype.url}>{project.prototype.label}<ArrowIcon width="20" height="20" /></Button></p>}
       </div>
       {project.coreScreens && <div class="core"><Figure figure={project.coreScreens} interfaceWords={interfaceWords} eager /></div>}
       {project.note && <p class="note text-meta">{project.note}</p>}
@@ -50,6 +53,8 @@ const { interfaceWords } = project;
   article { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-64); padding: var(--spacing-48) var(--spacing-20) var(--spacing-64); overflow-wrap: break-word; }
   .opening { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-16); margin-bottom: calc(var(--spacing-48) - var(--spacing-64)); }
   .about { display: grid; gap: var(--spacing-16); }
+  .prototype { margin-block: var(--spacing-8); }
+  .prototype :global(path) { stroke-width: 3.6; } /* 20 px ölçüdə 2 px xətt */
   .facts { display: grid; align-content: start; gap: var(--spacing-20); margin: var(--spacing-16) 0 0; padding: 0; list-style: none; }
   strong { font-weight: 600; }
 

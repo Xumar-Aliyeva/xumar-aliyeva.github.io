@@ -107,6 +107,7 @@ const projects = defineCollection({
     interfaceWords: z.object({ lang: z.string(), words: z.array(z.string()) }).optional(),
     byline: z.string(),
     intro: z.string(),
+    prototype: z.object({ label: z.string(), url: z.url() }).optional(),
     coreScreens: figure.optional(),
     note: z.string().optional(),
     facts: z.array(z.string().regex(/^[^:]+: /, '«Role: …» formasında yazın')),

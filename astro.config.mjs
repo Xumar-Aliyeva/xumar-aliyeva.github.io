@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // Planlanan domen hələ alınmayıb. Ona qədər ünvanı deploy.yml verir (SITE_URL)
-  site: process.env.SITE_URL ?? 'https://xumaraliyeva.com',
+  // Saytın açıq ünvanı. Öz domeni qoşulanda yalnız bu sətir dəyişir
+  site: 'https://xumar-aliyeva.github.io',
   compressHTML: true,
   integrations: [sitemap()],
 });
