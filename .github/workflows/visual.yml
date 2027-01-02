@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   visual:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04 # etalonlarla eyni sistem: şrift başqa sistemdə fərqli çəkilir
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
