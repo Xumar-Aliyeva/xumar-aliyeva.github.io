@@ -8,8 +8,6 @@ on:
       approval:
         description: 'Təsdiq: tarix, kim, nəyi (məsələn: 2027-01-02, dizayner yeni görünüşü təsdiqlədi)'
         required: true
-  push: # MÜVƏQQƏTİ
-    branches: [vizual-yoxlama]
 
 permissions:
   contents: write
@@ -32,7 +30,7 @@ jobs:
       - run: playwright install --with-deps chromium
       - name: Şəkilləri çəkmək
         env:
-          APPROVAL: ${{ inputs.approval || '2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı' }}
+          APPROVAL: ${{ inputs.approval }}
         run: |
           python scripts/visual_check.py . --save "$APPROVAL" --only index --only 404 --only work/memospend/index --viewports 390x844,1440x900 --scheme both
           python scripts/visual_check.py . --save "$APPROVAL" --only index --part giris=.sky --viewports 390x844,1440x900 --scheme both
