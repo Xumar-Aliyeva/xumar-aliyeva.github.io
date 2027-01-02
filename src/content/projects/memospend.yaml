@@ -282,7 +282,7 @@ sections:
 - heading: What I changed, and what I haven’t
   link: What I changed
   paragraphs:
-  - The reminder card matched the screen background and was easy to miss. It’s now a white card with a filled “Add” button, to be tested in the next round.
+  - The reminder card almost matched the screen background and was easy to miss. It’s now a white card with a filled “Add” button, to be tested in the next round.
   - In the forgotten days list, a few people tapped the wrong row. This test couldn’t tell whether the rows looked too alike or some were inactive in the prototype, so I’ll make every row work and test again before picking one of two variants.
   figures:
   - id: figure-9
@@ -292,9 +292,9 @@ sections:
     - src: images/memospend/fig09-before.webp
       width: 840
       height: 1826
-      label: Before, reconstructed for comparison
-      caption: Card background matches the screen; both buttons carry the same weight.
-      alt: 'Old reminder card: the same pale colour as the screen, with two light buttons.'
+      label: Before, as tested
+      caption: Pale green card, close to the screen background. Both buttons are plain text.
+      alt: 'Reminder card as tested: pale green, close to the screen background, with two plain text buttons.'
       mobileSrc: images/memospend/fig09-before-mobile.webp
       mobileWidth: 930
       mobileHeight: 312
@@ -315,7 +315,7 @@ sections:
       width: 840
       height: 1826
       label: Current
-      caption: Date in 17 Regular. Two large buttons per row; all four rows look alike. Layout as tested, shown in the final colours.
+      caption: Date in 17 Regular. Two large buttons per row; all four rows look alike. Layout as tested, shown in the final style.
       alt: List of forgotten days with regular-weight dates and two filled buttons in each row.
       mobileSrc: images/memospend/fig10-current-mobile.webp
       mobileWidth: 840
@@ -436,14 +436,14 @@ sections:
   - id: figure-12
     title: Figure 12. The same screen in three versions
     text:
-    - v1 and v3 are recoloured; v2 and v3.1 were in-between steps and aren’t shown.
+    - v1 is shown as tested and v3 is recoloured; v2 and v3.1 were in-between steps and aren’t shown.
     images:
     - src: images/memospend/fig12-v1.webp
       width: 840
       height: 1826
       label: v1 · Calm green
-      caption: White budget card, reminder in the background colour. Looked monotonous after the test.
-      alt: 'Home in version 1: white budget card on a pale background, with green buttons.'
+      caption: White budget card, pale green reminder with text buttons. Looked monotonous after the test.
+      alt: 'Home in version 1, as tested: white budget card, pale green reminder with two text buttons, dark green plus button.'
     - src: images/memospend/fig12-v3.webp
       width: 840
       height: 1826
