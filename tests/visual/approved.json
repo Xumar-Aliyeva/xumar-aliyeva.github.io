@@ -5,8 +5,8 @@
     "scheme": "light",
     "part": "giris",
     "selector": ".sky",
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-390x844-dark--giris": {
     "page": "index",
@@ -14,8 +14,8 @@
     "scheme": "dark",
     "part": "giris",
     "selector": ".sky",
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-1440x900--giris": {
     "page": "index",
@@ -23,8 +23,8 @@
     "scheme": "light",
     "part": "giris",
     "selector": ".sky",
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-1440x900-dark--giris": {
     "page": "index",
@@ -32,8 +32,8 @@
     "scheme": "dark",
     "part": "giris",
     "selector": ".sky",
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-390x844": {
     "page": "index",
@@ -41,8 +41,8 @@
     "scheme": "light",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-390x844-dark": {
     "page": "index",
@@ -50,8 +50,8 @@
     "scheme": "dark",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-1440x900": {
     "page": "index",
@@ -59,8 +59,8 @@
     "scheme": "light",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-1440x900-dark": {
     "page": "index",
@@ -68,8 +68,8 @@
     "scheme": "dark",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "404-390x844": {
     "page": "404",
@@ -77,8 +77,8 @@
     "scheme": "light",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "404-390x844-dark": {
     "page": "404",
@@ -86,8 +86,8 @@
     "scheme": "dark",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "404-1440x900": {
     "page": "404",
@@ -95,8 +95,8 @@
     "scheme": "light",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "404-1440x900-dark": {
     "page": "404",
@@ -104,8 +104,8 @@
     "scheme": "dark",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "work/memospend/index-390x844": {
     "page": "work/memospend/index",
@@ -113,8 +113,8 @@
     "scheme": "light",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "work/memospend/index-390x844-dark": {
     "page": "work/memospend/index",
@@ -122,8 +122,8 @@
     "scheme": "dark",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "work/memospend/index-1440x900": {
     "page": "work/memospend/index",
@@ -131,8 +131,8 @@
     "scheme": "light",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "work/memospend/index-1440x900-dark": {
     "page": "work/memospend/index",
@@ -140,7 +140,7 @@
     "scheme": "dark",
     "part": null,
     "selector": null,
-    "approved": "2027-01-01, dizayner yeni görünüşü təsdiqlədi: About ana səhifədə, C1, S1, G3, A1, D1",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "approved": "2027-01-02, dizayner görünüşü təsdiqlədi, girişdən economics sözləri çıxarıldı, qalan dəyişikliklər saxlanıldı",
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   }
 }

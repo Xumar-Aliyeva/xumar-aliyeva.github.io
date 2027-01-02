@@ -1,0 +1,43 @@
+# Etalon şəkilləri (tests/visual) yeniləyir. Yalnız dizayner yeni görünüşə baxıb təsdiqləyəndən sonra, əllə işə salınır:
+# Actions → Visual update → Run workflow. Şəkillər müqayisə ilə eyni sistemdə çəkilir və seçilən branch-a yazılır.
+name: Visual update
+
+on:
+  workflow_dispatch:
+    inputs:
+      approval:
+        description: 'Təsdiq: tarix, kim, nəyi (məsələn: 2027-01-02, dizayner yeni görünüşü təsdiqlədi)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.63.0
+      - run: playwright install --with-deps chromium
+      - name: Şəkilləri çəkmək
+        env:
+          APPROVAL: ${{ inputs.approval }}
+        run: |
+          python scripts/visual_check.py . --save "$APPROVAL" --only index --only 404 --only work/memospend/index --viewports 390x844,1440x900 --scheme both
+          python scripts/visual_check.py . --save "$APPROVAL" --only index --part giris=.sky --viewports 390x844,1440x900 --scheme both
+      - name: Branch-a yazmaq
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual
+          git diff --cached --quiet || git commit -m "Etalon şəkillər yeniləndi"
+          git push

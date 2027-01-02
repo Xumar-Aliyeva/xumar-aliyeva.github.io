@@ -42,7 +42,12 @@ export function followSections(nav: HTMLElement) {
     requestAnimationFrame(() => requestAnimationFrame(() => { chosen = { link, y: scrollY }; update(); }));
   };
 
-  for (const link of links) if (link.hash) link.addEventListener('click', () => choose(link));
+  for (const link of links) {
+    if (!link.hash) continue;
+    // ?utm_campaign=cv ilə açılan səhifədə «/#work» səhifəni yenidən yükləyirdi: parametr linkdə də qalmalıdır
+    if (link.pathname === location.pathname && document.getElementById(link.hash.slice(1))) link.search = location.search;
+    link.addEventListener('click', () => choose(link));
+  }
   addEventListener('scroll', later, { passive: true });
   addEventListener('resize', later);
   if (location.hash) choose(links.find((link) => link.hash === location.hash));
