@@ -54,6 +54,8 @@ Sonra brauzerdə http://localhost:4321 ünvanını açın.
     npm run build
     python3 scripts/check_site.py .
 
+Görünüş: GitHub hər dəyişiklikdən sonra saytı `tests/visual`-dakı təsdiqlənmiş şəkillərlə müqayisə edir (Actions → Visual check). Qırmızı nəticə yayımı dayandırmır: görünüş dəyişib deməkdir. Fərqi göstərən şəkillər run səhifəsindəki «visual-result» faylındadır. Dəyişiklik qəsdəndirsə, etalon şəkillər təsdiqdən sonra yenilənir.
+
 ## Yayımlamaq
 Sayt GitHub Pages-dədir. `main` branch-ına düşən hər dəyişiklik özü yoxlanır və yayımlanır (`.github/workflows/deploy.yml`). Yoxlama keçməsə, açıq sayt dəyişmir. Nəticə repository-nin Actions bölməsindədir.
 
