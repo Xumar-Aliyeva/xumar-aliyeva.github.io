@@ -6,7 +6,7 @@
     "part": "giris",
     "selector": ".sky",
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-390x844-dark--giris": {
     "page": "index",
@@ -15,7 +15,7 @@
     "part": "giris",
     "selector": ".sky",
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-1440x900--giris": {
     "page": "index",
@@ -24,7 +24,7 @@
     "part": "giris",
     "selector": ".sky",
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-1440x900-dark--giris": {
     "page": "index",
@@ -33,7 +33,7 @@
     "part": "giris",
     "selector": ".sky",
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-390x844": {
     "page": "index",
@@ -42,7 +42,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-390x844-dark": {
     "page": "index",
@@ -51,7 +51,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-1440x900": {
     "page": "index",
@@ -60,7 +60,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "index-1440x900-dark": {
     "page": "index",
@@ -69,7 +69,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "404-390x844": {
     "page": "404",
@@ -78,7 +78,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "404-390x844-dark": {
     "page": "404",
@@ -87,7 +87,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "404-1440x900": {
     "page": "404",
@@ -96,7 +96,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "404-1440x900-dark": {
     "page": "404",
@@ -105,7 +105,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "work/memospend/index-390x844": {
     "page": "work/memospend/index",
@@ -114,7 +114,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "work/memospend/index-390x844-dark": {
     "page": "work/memospend/index",
@@ -123,7 +123,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "work/memospend/index-1440x900": {
     "page": "work/memospend/index",
@@ -132,7 +132,7 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   },
   "work/memospend/index-1440x900-dark": {
     "page": "work/memospend/index",
@@ -141,6 +141,6 @@
     "part": null,
     "selector": null,
     "approved": "TƏSDİQ GÖZLƏYİR, 2027-01-02",
-    "system": "Linux x86_64, Chromium 159.0.8154.112"
+    "system": "Linux x86_64, Chromium 153.0.8010.12"
   }
 }
