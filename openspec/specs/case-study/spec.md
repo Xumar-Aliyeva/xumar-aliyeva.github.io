@@ -26,7 +26,7 @@ Hər ekranın adı və izahı mətn kimi yanında olmalı, səhifə özü yana s
 
 #### Scenario: Telefon
 - **WHEN** ekran 768 px-dən dardır
-- **THEN** ekranlar yana sürüşən sıradadır, növbəti ekranın bir hissəsi görünür, Figure 2 və 9-da kəsilmiş şəkillər alt-altadır
+- **THEN** ekranlar yana sürüşən sıradadır, növbəti ekranın bir hissəsi görünür, Figure 2, 9 və 10-da kəsilmiş şəkillər alt-altadır
 
 #### Scenario: Planşet və kompüter
 - **WHEN** ekran 768 px və ya daha enlidir

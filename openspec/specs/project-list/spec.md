@@ -55,3 +55,10 @@ Siçan kartın üstündə olanda ekranlar bir az qalxmalı, çəkiləndə qayıt
 #### Scenario: Toxunma ekranı
 - **WHEN** cihazda siçan yoxdur
 - **THEN** kart hərəkətsizdir
+
+### Requirement: Ox linkin hara getdiyini göstərir
+Saytın daxilində açılan kartda → oxu, başqa sayta gedən linkdə ↗ oxu olmalıdır (MUST).
+
+#### Scenario: Kart
+- **WHEN** ziyarətçi layihə kartını görür
+- **THEN** «View case study» yanında → var, basanda səhifə həmin vərəqdə açılır

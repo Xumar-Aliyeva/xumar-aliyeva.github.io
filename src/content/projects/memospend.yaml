@@ -274,7 +274,7 @@ sections:
   figures: []
   list:
   - 'Set a monthly limit: 11/12 without help, median 29 s'
-  - 'Where did the money go: 12/12 found it, 9/12 under 30 s'
+  - 'Where did the money go: 12/12 found it; timing not reliable'
   - 'Fill in forgotten days: 11/12; 10/12 explained “No expenses” correctly'
   - 'Add an expense: 11/12 completed; timing not reliable'
   after:
@@ -314,21 +314,30 @@ sections:
     - src: images/memospend/fig10-current.webp
       width: 840
       height: 1826
-      label: Current (tested)
-      caption: Date in 17 Regular. Two large buttons per row; all four rows look alike.
-      alt: List of forgotten days as tested, with regular-weight dates and two filled buttons in each row.
+      label: Current
+      caption: Date in 17 Regular. Two large buttons per row; all four rows look alike. Layout as tested, shown in the final colours.
+      alt: List of forgotten days with regular-weight dates and two filled buttons in each row.
+      mobileSrc: images/memospend/fig10-current-mobile.webp
+      mobileWidth: 840
+      mobileHeight: 562
     - src: images/memospend/fig10-variant-a.webp
       width: 840
       height: 1826
       label: Variant A
       caption: 'Typography only: date in 20 Semi Bold. Buttons and behaviour stay the same.'
       alt: The same list with larger, bolder dates.
+      mobileSrc: images/memospend/fig10-variant-a-mobile.webp
+      mobileWidth: 840
+      mobileHeight: 562
     - src: images/memospend/fig10-variant-b.webp
       width: 840
       height: 1826
       label: Variant B
       caption: A plus a lighter “No expenses” text button, so “Add” stands out.
       alt: The list with larger dates. No expenses is plain text, and only Add is a filled button.
+      mobileSrc: images/memospend/fig10-variant-b-mobile.webp
+      mobileWidth: 840
+      mobileHeight: 562
 - heading: Visual system
   link: Visual system
   paragraphs:
