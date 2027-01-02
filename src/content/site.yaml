@@ -15,7 +15,7 @@ theme:
   - Night
 home:
   title: Hi, I’m Xumar.
-  intro: I’m a UX/UI designer in Baku with a background in economics. I’m curious about how people use things, and I design to make that easier.
+  intro: I’m a UX/UI designer in Baku. I’m curious about how people use things, and I design to make that easier.
   button: See my work
   buttonUrl: "#work"
   projectsHeading: Selected work
@@ -53,7 +53,7 @@ designSystemToggle:
 seo:
   home:
     title: Xumar Aliyeva, UX/UI designer
-    description: I’m a UX/UI designer in Baku with a background in economics. I’m curious about how people use things, and I design to make that easier.
+    description: I’m a UX/UI designer in Baku. I’m curious about how people use things, and I design to make that easier.
   notFound:
     title: Page not found
     noindex: true

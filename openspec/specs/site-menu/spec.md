@@ -67,3 +67,10 @@ Menyuda `aria-current` eyni anda ən çoxu bir linkdə olmalı və ekrandakı se
 #### Scenario: Case study-də Contact
 - **WHEN** ziyarətçi case study-də Contact-a çatır, sonra yuxarı qayıdır
 - **THEN** əvvəl yalnız Contact, qayıdanda yalnız Work caridir
+
+### Requirement: Bölməyə keçid səhifəni yükləmir
+Ziyarətçinin olduğu səhifədəki bölməyə keçid səhifəni yenidən yükləməməlidir (MUST).
+
+#### Scenario: Kampaniya linki
+- **WHEN** ziyarətçi /?utm_campaign=cv ünvanında Work, About və ya Contact basır
+- **THEN** səhifə yenidən yüklənmədən həmin bölməyə keçir
