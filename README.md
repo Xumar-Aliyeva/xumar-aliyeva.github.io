@@ -22,9 +22,24 @@ Müddətlər `src/styles/tokens.css` faylının sonundadır (`--duration-…`). 
 Səmadakı mənzərə: `src/lib/sea.ts` (buludlar, ulduzlar, dalğanın hündürlüyü `WAVE_HEIGHT`), `src/lib/sun.ts` (günəş), `src/lib/moon.ts` (ay; səthinin şəkli `src/assets/images/moon.webp`, foto deyil, sayt üçün kodla yaradılıb) və `src/lib/sea-shader.ts` (suyun rəngi, köpük). Dəniz yalnız ana səhifədə hərəkət edir, dayandırma düyməsi var.
 
 ## Ziyarətlərin sayı
-Statistika https://xumar.goatcounter.com ünvanındadır (giriş parolladır). Səhifələr və LinkedIn, Behance, Email, prototype klikləri (`click-…`) sayılır. Cookie yoxdur, şəxsi məlumat saxlanmır. Söndürmək üçün `src/content/site.yaml`-dəki `analytics` sətrini silin. Skript: `public/count.js` (GoatCounter, ISC lisenziyası), dəyişdirilmir.
+Statistika https://xumar.goatcounter.com ünvanındadır və yalnız hesabın sahibinə açıqdır. Səhifələr və LinkedIn, Behance, Email, prototype klikləri (`click-…`) sayılır. Söndürmək üçün `src/content/site.yaml`-dəki `analytics` sətrini silin. Skript: `public/count.js` (GoatCounter, ISC lisenziyası), dəyişdirilmir.
 
-Öz girişləriniz sayılmasın deyə hər cihazda bir dəfə saytı `#toggle-goatcounter` ilə açın.
+Aşağıdakılar 2027-01-02 tarixində xidmətin [məxfilik səhifəsi](https://www.goatcounter.com/privacy), açıq kodu və hesabın ayarları ilə yoxlanılıb.
+
+**Brauzer hər ziyarətdə göndərir:** səhifənin ünvanı və adı, istinad ünvanı (ziyarətçinin gəldiyi səhifə), ünvanın `?`-dən sonrakı hissəsi bütövlükdə, ekranın eni, avtomatik brauzer əlaməti. Hər sorğu kimi, IP ünvanı və brauzerin adı (User-Agent) da serverə çatır.
+
+**Xidmət saxlayır:** səhifələr və kliklər, istinad mənbələri, brauzer, sistem, ekran ölçüsü, ölkə və bəzi ölkələrdə region. Bunlar ümumi say kimi saxlanır: ayrı-ayrı ziyarətlərin siyahısı və dil ayarda söndürülüb. Saxlama müddəti qoyulmayıb, yəni özü silinmir.
+
+**Xidmət saxlamır:** IP ünvanı və tam User-Agent. Təkrar ziyarəti tanımaq üçün onlar 8 saata qədər yalnız serverin yaddaşında qalır. Ziyarətçinin cihazında cookie yaradılmır.
+
+**URL parametrləri:**
+- `utm_source`, `ref`, `src`, `source` istinad mənbəyi, `utm_campaign`, `campaign` kampaniya adı kimi saxlanır. Nümunə: `/?utm_campaign=cv`.
+- Başqa parametrlər də göndərilir, amma ana səhifədə və case study-də statistikaya yazılmır.
+- Mövcud olmayan ünvanda (404) parametrlər ünvanın hissəsi kimi saxlanıla bilər.
+
+Ona görə linkin parametrinə ad, email və başqa şəxsi məlumat yazmayın.
+
+Öz girişləriniz sayılmasın deyə hər cihazda bir dəfə saytı `#toggle-goatcounter` ilə açın. Seçim həmin brauzerdə saxlanır, ikinci dəfə açanda sayma yenidən qoşulur.
 
 ## Kompüterdə açmaq
 Node.js lazımdır (versiyası `.nvmrc` faylındadır).

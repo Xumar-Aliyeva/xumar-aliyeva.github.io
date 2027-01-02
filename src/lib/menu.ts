@@ -1,8 +1,12 @@
 /** Menyuda olduğun yeri göstərir: bölməyə (Work, About, Contact) basanda və ya oraya sürüşəndə xətt həmin linkə keçir.
-    Eyni anda yalnız bir link fərqlənir. Səhifənin öz linkini (case study-də Work) Menu.astro yazır. */
+    Eyni anda yalnız bir link fərqlənir və aria-current yalnız ondadır. Heç bir bölmə seçilməyəndə səhifənin öz linki
+    cari sayılır: ana səhifədə ad, case study-də Work. Onu Menu.astro yazır. */
 export function followSections(nav: HTMLElement) {
   const links = [...nav.querySelectorAll<HTMLAnchorElement>('.link')];
   const pageLink = links.find((link) => 'active' in link.dataset);
+  const all = [...nav.querySelectorAll('a')];
+  const home = all.find((link) => link.hasAttribute('aria-current'));
+  const homeValue = home?.getAttribute('aria-current') ?? 'true';
   const linkTo = (id: string) => links.find((link) => link.hash === `#${id}`);
   let chosen: { link: HTMLAnchorElement; y: number } | null = null;
   let waiting = false;
@@ -25,10 +29,10 @@ export function followSections(nav: HTMLElement) {
     waiting = false;
     if (!nav.isConnected) return;
     const active = find();
-    for (const link of links) {
-      link.toggleAttribute('data-active', link === active);
-      if (link === pageLink) continue;
-      if (link === active) link.setAttribute('aria-current', 'true');
+    for (const link of links) link.toggleAttribute('data-active', link === active);
+    const current = active ?? home;
+    for (const link of all) {
+      if (link === current) link.setAttribute('aria-current', link === home ? homeValue : 'true');
       else link.removeAttribute('aria-current');
     }
   }
